@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "generated_from": "examples/backtest_example_2024-01-31_2024-06-30.json",
+  "portfolio_initials": "MMVUCC",
+  "universe": [
+    "MSFT",
+    "META",
+    "V",
+    "UNH",
+    "CVX",
+    "CAT"
+  ],
+  "sectors": {
+    "MSFT": "Information Technology",
+    "META": "Communication Services",
+    "V": "Financials",
+    "UNH": "Health Care",
+    "CVX": "Energy",
+    "CAT": "Industrials"
+  },
+  "agents": [
+    "economist",
+    "quant",
+    "fundamental",
+    "sentiment"
+  ],
+  "agent_names": {
+    "standard": {
+      "economist": "Economist",
+      "quant": "Quant",
+      "fundamental": "Fundamental",
+      "sentiment": "Sentiment"
+    },
+    "owner": {
+      "economist": "Economist",
+      "quant": "Price-trend analyst",
+      "fundamental": "Company-finances analyst",
+      "sentiment": "News analyst"
+    }
+  },
+  "round_titles": {
+    "1": "Sharing what each only knows",
+    "2": "What happens next month?",
+    "3": "Settling the disagreement"
+  },
+  "labels": {
+    "long": "Buy more",
+    "neutral": "Hold",
+    "short": "Trim"
+  },
+  "latest": "2024-06-30",
+  "months": [
+    {
+      "as_of": "2024-01-31",
+      "hold_end": "2024-02-29",
+      "regime": {
+        "rate_environment": "stable",
+        "risk_regime": "normal",
+        "cycle": "mid_cycle"
+      },
+      "n_debated": 3,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2938,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −2.6%.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −2.6%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.025817,
+            "display": "3-month return vs benchmark −2.6%",
+            "reads": "bearish"
+          }
+        },
+        "META": {
+          "direction": "short",
+          "q": -0.01125,
+          "confidence": 0.2781,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "2 of 4 analysts say Trim. No debate needed. 3-month return vs benchmark −16.7%.",
+            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −16.7%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.167386,
+            "display": "3-month return vs benchmark −16.7%",
+            "reads": "bearish"
+          }
+        },
+        "V": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2048,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −14.4%.",
+            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −14.4%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.144472,
+            "display": "3-month return vs benchmark −14.4%",
+            "reads": "bearish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.01125,
+          "confidence": 0.3366,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "2 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
+            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 1.0,
+            "display": "ROE 100th percentile in sector",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "neutral",
+          "q": 0.0,
+          "confidence": 0.3071,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 2,
+          "debate_leaned": "short",
+          "label": "Hold",
+          "why": {
+            "owner": "Analysts disagreed; after 2 rounds of debate, 4 of 4 agreed on Hold.",
+            "standard": "Sentiment said Buy more; Fundamental said Trim. After 2 rounds of debate, 4 of 4 agents agreed on Hold."
+          },
+          "key_fact": null
+        },
+        "CAT": {
+          "direction": "long",
+          "q": 0.00375,
+          "confidence": 0.2854,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more. ROE 83rd percentile in sector.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more. Fundamental: ROE 83rd percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 0.833,
+            "display": "ROE 83rd percentile in sector",
+            "reads": "bullish"
+          }
+        }
+      }
+    },
+    {
+      "as_of": "2024-02-29",
+      "hold_end": "2024-03-31",
+      "regime": {
+        "rate_environment": "tightening",
+        "risk_regime": "normal",
+        "cycle": "expansion"
+      },
+      "n_debated": 1,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.3232,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. News sentiment (−1 to +1) −0.07.",
+            "standard": "Sentiment says Trim; Economist, Quant and Fundamental say Hold. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) −0.07."
+          },
+          "key_fact": {
+            "agent": "sentiment",
+            "name": "relevance_weighted_sentiment",
+            "label": "news sentiment (−1 to +1)",
+            "value": -0.065,
+            "display": "news sentiment (−1 to +1) −0.07",
+            "reads": "bearish"
+          }
+        },
+        "META": {
+          "direction": "short",
+          "q": -0.0075,
+          "confidence": 0.2551,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −11.5%.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −11.5%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.115428,
+            "display": "3-month return vs benchmark −11.5%",
+            "reads": "bearish"
+          }
+        },
+        "V": {
+          "direction": "long",
+          "q": 0.0075,
+          "confidence": 0.3188,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "2 of 4 analysts say Buy more. No debate needed. News sentiment (−1 to +1) +0.28.",
+            "standard": "Economist and Sentiment say Buy more; Quant and Fundamental say Hold. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) +0.28."
+          },
+          "key_fact": {
+            "agent": "sentiment",
+            "name": "relevance_weighted_sentiment",
+            "label": "news sentiment (−1 to +1)",
+            "value": 0.285,
+            "display": "news sentiment (−1 to +1) +0.28",
+            "reads": "bullish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.01125,
+          "confidence": 0.3073,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "2 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
+            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 1.0,
+            "display": "ROE 100th percentile in sector",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "long",
+          "q": 0.00375,
+          "confidence": 0.2742,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "1 of 4 analysts says Buy more. No debate needed.",
+            "standard": "Economist says Buy more; Quant, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
+          },
+          "key_fact": null
+        },
+        "CAT": {
+          "direction": "neutral",
+          "q": 0.0,
+          "confidence": 0.2747,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": "long",
+          "label": "Hold",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Hold.",
+            "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 4 of 4 agents agreed on Hold."
+          },
+          "key_fact": null
+        }
+      }
+    },
+    {
+      "as_of": "2024-03-31",
+      "hold_end": "2024-04-30",
+      "regime": {
+        "rate_environment": "tightening",
+        "risk_regime": "normal",
+        "cycle": "mid_cycle"
+      },
+      "n_debated": 4,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "long",
+          "q": 0.0075,
+          "confidence": 0.2315,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 2,
+          "debate_leaned": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "Analysts disagreed; after 2 rounds of debate, 3 of 4 agreed on Buy more. News sentiment (−1 to +1) +0.38.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 2 rounds of debate, 3 of 4 agents agreed on Buy more. Sentiment: news sentiment (−1 to +1) +0.38."
+          },
+          "key_fact": {
+            "agent": "sentiment",
+            "name": "relevance_weighted_sentiment",
+            "label": "news sentiment (−1 to +1)",
+            "value": 0.382,
+            "display": "news sentiment (−1 to +1) +0.38",
+            "reads": "bullish"
+          }
+        },
+        "META": {
+          "direction": "long",
+          "q": 0.00375,
+          "confidence": 0.2854,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Buy more. 3-month return vs benchmark +7.9%.",
+            "standard": "Quant and Fundamental said Buy more; Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Buy more. Quant: 3-month return vs benchmark +7.9%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": 0.078567,
+            "display": "3-month return vs benchmark +7.9%",
+            "reads": "bullish"
+          }
+        },
+        "V": {
+          "direction": "short",
+          "q": -0.0075,
+          "confidence": 0.3187,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "2 of 4 analysts say Trim. No debate needed. ROE 33rd percentile in sector.",
+            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 33rd percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 0.333,
+            "display": "ROE 33rd percentile in sector",
+            "reads": "bearish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.0225,
+          "confidence": 0.3969,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "3 of 4 analysts say Buy more. No debate needed. 3-month return vs benchmark +15.6%.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark +15.6%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": 0.155788,
+            "display": "3-month return vs benchmark +15.6%",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "long",
+          "q": 0.0075,
+          "confidence": 0.226,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more. 3-month return vs benchmark +15.3%.",
+            "standard": "Quant and Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more. Quant: 3-month return vs benchmark +15.3%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": 0.153415,
+            "display": "3-month return vs benchmark +15.3%",
+            "reads": "bullish"
+          }
+        },
+        "CAT": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2219,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": "long",
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −16.7%.",
+            "standard": "Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −16.7%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.1666,
+            "display": "3-month return vs benchmark −16.7%",
+            "reads": "bearish"
+          }
+        }
+      }
+    },
+    {
+      "as_of": "2024-04-30",
+      "hold_end": "2024-05-31",
+      "regime": {
+        "rate_environment": "tightening",
+        "risk_regime": "normal",
+        "cycle": "contraction"
+      },
+      "n_debated": 4,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "long",
+          "q": 0.0075,
+          "confidence": 0.2339,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "1 of 4 analysts says Buy more. No debate needed. 3-month return vs benchmark +12.9%.",
+            "standard": "Quant says Buy more; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark +12.9%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": 0.129301,
+            "display": "3-month return vs benchmark +12.9%",
+            "reads": "bullish"
+          }
+        },
+        "META": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.3,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −8.0%.",
+            "standard": "Fundamental said Buy more; Quant and Sentiment said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −8.0%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.079955,
+            "display": "3-month return vs benchmark −8.0%",
+            "reads": "bearish"
+          }
+        },
+        "V": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2561,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. ROE 33rd percentile in sector.",
+            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Fundamental: ROE 33rd percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 0.333,
+            "display": "ROE 33rd percentile in sector",
+            "reads": "bearish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.0225,
+          "confidence": 0.5563,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "All 4 analysts say Buy more. No debate needed. News sentiment (−1 to +1) +0.30.",
+            "standard": "Economist, Quant, Fundamental and Sentiment say Buy more. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) +0.30."
+          },
+          "key_fact": {
+            "agent": "sentiment",
+            "name": "relevance_weighted_sentiment",
+            "label": "news sentiment (−1 to +1)",
+            "value": 0.305,
+            "display": "news sentiment (−1 to +1) +0.30",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2634,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. EPS growth 17th percentile in sector.",
+            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Fundamental: EPS growth 17th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "eps_growth_ttm",
+            "label": "EPS growth",
+            "value": 0.167,
+            "display": "EPS growth 17th percentile in sector",
+            "reads": "bearish"
+          }
+        },
+        "CAT": {
+          "direction": "neutral",
+          "q": 0.0,
+          "confidence": 0.1466,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 3,
+          "debate_leaned": null,
+          "label": "Hold",
+          "why": {
+            "owner": "Analysts disagreed; after 3 rounds of debate, 3 of 4 agreed on Hold.",
+            "standard": "Fundamental and Sentiment said Buy more; Economist and Quant said Trim. After 3 rounds of debate, 3 of 4 agents agreed on Hold."
+          },
+          "key_fact": null
+        }
+      }
+    },
+    {
+      "as_of": "2024-05-31",
+      "hold_end": "2024-06-30",
+      "regime": {
+        "rate_environment": "tightening",
+        "risk_regime": "normal",
+        "cycle": "mid_cycle"
+      },
+      "n_debated": 3,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "short",
+          "q": -0.0075,
+          "confidence": 0.2197,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. ROE 17th percentile in sector.",
+            "standard": "Fundamental says Trim; Economist, Quant and Sentiment say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 17th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 0.167,
+            "display": "ROE 17th percentile in sector",
+            "reads": "bearish"
+          }
+        },
+        "META": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2162,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −12.8%.",
+            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −12.8%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.128332,
+            "display": "3-month return vs benchmark −12.8%",
+            "reads": "bearish"
+          }
+        },
+        "V": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.284,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −6.3%.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −6.3%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.0631,
+            "display": "3-month return vs benchmark −6.3%",
+            "reads": "bearish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.015,
+          "confidence": 0.3879,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "3 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 1.0,
+            "display": "ROE 100th percentile in sector",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "neutral",
+          "q": 0.0,
+          "confidence": 0.3151,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": "long",
+          "label": "Hold",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
+            "standard": "Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
+          },
+          "key_fact": null
+        },
+        "CAT": {
+          "direction": "long",
+          "q": 0.0075,
+          "confidence": 0.111,
+          "moderator_kind": "kept",
+          "source": "moderator",
+          "decided_by_moderator": true,
+          "final_votes": null,
+          "debated": true,
+          "rounds": 3,
+          "debate_leaned": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "Analysts disagreed for 3 rounds; the moderator kept Buy more. ROE 83rd percentile in sector.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. No vote passed in 3 rounds, but by the end the agents no longer split between Buy more and Trim, so the moderator kept Buy more. Fundamental: ROE 83rd percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 0.833,
+            "display": "ROE 83rd percentile in sector",
+            "reads": "bullish"
+          }
+        }
+      }
+    },
+    {
+      "as_of": "2024-06-30",
+      "hold_end": "2024-07-31",
+      "regime": {
+        "rate_environment": "tightening",
+        "risk_regime": "calm",
+        "cycle": "expansion"
+      },
+      "n_debated": 3,
+      "any_mock": true,
+      "stocks": {
+        "MSFT": {
+          "direction": "short",
+          "q": -0.015,
+          "confidence": 0.3717,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "3 of 4 analysts say Trim. No debate needed. 3-month return vs benchmark −15.9%.",
+            "standard": "Quant, Fundamental and Sentiment say Trim; Economist says Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −15.9%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.159198,
+            "display": "3-month return vs benchmark −15.9%",
+            "reads": "bearish"
+          }
+        },
+        "META": {
+          "direction": "short",
+          "q": -0.0075,
+          "confidence": 0.2339,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Trim",
+          "why": {
+            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −18.2%.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −18.2%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.182055,
+            "display": "3-month return vs benchmark −18.2%",
+            "reads": "bearish"
+          }
+        },
+        "V": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2219,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": "long",
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −23.6%.",
+            "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −23.6%."
+          },
+          "key_fact": {
+            "agent": "quant",
+            "name": "excess_ret_3m_vs_benchmark",
+            "label": "3-month return vs benchmark",
+            "value": -0.235836,
+            "display": "3-month return vs benchmark −23.6%",
+            "reads": "bearish"
+          }
+        },
+        "UNH": {
+          "direction": "long",
+          "q": 0.01875,
+          "confidence": 0.3732,
+          "source": "phase1_consensus",
+          "debated": false,
+          "rounds": 0,
+          "decided_by_moderator": false,
+          "debate_leaned": null,
+          "final_votes": null,
+          "label": "Buy more",
+          "why": {
+            "owner": "3 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+          },
+          "key_fact": {
+            "agent": "fundamental",
+            "name": "roe",
+            "label": "ROE",
+            "value": 1.0,
+            "display": "ROE 100th percentile in sector",
+            "reads": "bullish"
+          }
+        },
+        "CVX": {
+          "direction": "short",
+          "q": -0.00375,
+          "confidence": 0.2708,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 4,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Trim",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. Analyst downgrades 3.",
+            "standard": "Economist said Buy more; Fundamental and Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Sentiment: analyst downgrades 3."
+          },
+          "key_fact": {
+            "agent": "sentiment",
+            "name": "analyst_downgrades",
+            "label": "analyst downgrades",
+            "value": 3.0,
+            "display": "analyst downgrades 3",
+            "reads": "bearish"
+          }
+        },
+        "CAT": {
+          "direction": "neutral",
+          "q": 0.0,
+          "confidence": 0.2083,
+          "source": "debate_consensus",
+          "decided_by_moderator": false,
+          "final_votes": {
+            "accepts": 3,
+            "eligible": 4,
+            "threshold": 3
+          },
+          "debated": true,
+          "rounds": 1,
+          "debate_leaned": null,
+          "label": "Hold",
+          "why": {
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
+            "standard": "Economist and Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
+          },
+          "key_fact": null
+        }
+      }
+    }
+  ]
+}

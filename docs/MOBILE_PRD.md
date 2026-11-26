@@ -195,7 +195,7 @@ Each monthly run has a holding period: rebalance date → next month-end. For ex
 
 The existing project has **no database**: run logs are JSON files. **No existing files or schemas are modified.** This version adds three generated JSON data files and one on-device key. Field names below are a proposed shape and may change during implementation.
 
-**7.1 `index.json`**: small, loaded at startup (target < 20 KB)
+**7.1 `index.json`**: small, loaded at startup (target < 50 KB; the original 20 KB target was a guess, and the measured size is ~36 KB, kept indented for readability)
 ```ts
 {
   portfolio_initials: "MMVUCC",       // combined with the local user_id in the app (D11)
@@ -216,7 +216,9 @@ The existing project has **no database**: run logs are JSON files. **No existing
       decided_by_moderator: boolean,
       debate_leaned: "long" | "neutral" | "short" | null,  // from unanchored_calibrated_q; null if same as direction
       final_votes: { accepts: number, eligible: number } | null,
-      why: string                // one line, plain language
+      why: { owner: string,      // short, count-based (owners)
+             standard: string }, // full, named agents (PM, Learner)
+      key_fact: { agent, name, label, value, display, reads } | null  // a number that supports the call
     }}
   }]
 }
@@ -258,6 +260,25 @@ Returns for each holding period are computed from these prices, either in the sc
 | `profile` | `{ name: string, role: "owner" \| "pm" \| "learner", user_id: string, created_at: ISO string }` |
 
 The portfolio ID is not stored. It is always computed as `portfolio_initials + "-" + user_id`, so it can never get out of sync.
+
+**7.5 Build rules (approved during implementation, 2026-11-26)**
+
+These are implemented in `scripts/mobile/build_mobile_data.py`:
+
+- **Committed direction** follows `pipeline/phases.py`:
+  - no debate → Phase-1 consensus;
+  - a debate vote passed → `recommended_direction` of the round whose vote passed;
+  - otherwise the moderator (`moderator_final_decision`, else `moderator_skipped`'s kept view).
+
+  This is checked against the pipeline's own `final_view` stock q (34 of 36 stock-months can be compared, and all match).
+- **"Debate leaned"** comes from that candidate's `unanchored_calibrated_q`, using the run's own `VIEW_SPREAD_FLOOR`.
+- **Why line** is a template built from agent stances plus one key number:
+  - Owners get a short, count-based version. Owners see plain role names: Price-trend analyst, Company-finances analyst, News analyst, Economist.
+  - The key number must *support* the label: bullish for Buy more, bearish for Trim. Ambiguous metrics (volatility, factor betas, macro) are never used. Hold gets no number.
+  - Fundamental values are sector percentile ranks (1.0 = best). For P/E, a higher percentile means cheaper.
+- **Truncated text:** debate openings, cut at 300 characters in the logs, are restored from the agent's full Phase-1 rationale when the prefix matches (96/96).
+- **Evidence:** each agent's input package for a stock is copied as-is.
+- **Outputs** are committed. The script uses only Python's standard library and raises an error on any failed check.
 
 ## 8. UI considerations
 
