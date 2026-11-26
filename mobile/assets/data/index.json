@@ -49,6 +49,18 @@
     "short": "Trim"
   },
   "latest": "2024-06-30",
+  "prices": {
+    "source": "yfinance",
+    "fetched_at": "2026-11-26T23:04:43+00:00",
+    "field": "adjusted close (auto_adjust=True)",
+    "rule": "last trading day's close on or before each date",
+    "note": "Real prices. The agents reasoned over a synthetic market, so this illustrates the feature and is not an evaluation of the agents."
+  },
+  "scorecard_overall": {
+    "n_scored": 31,
+    "n_right": 18,
+    "hit_rate": 0.5806
+  },
   "months": [
     {
       "as_of": "2024-01-31",
@@ -60,6 +72,16 @@
       },
       "n_debated": 3,
       "any_mock": true,
+      "scorecard": {
+        "average_return": 0.075853,
+        "n_scored": 5,
+        "n_right": 3,
+        "hit_rate": 0.6,
+        "price_days": {
+          "start": "2024-01-31",
+          "end": "2024-02-29"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "short",
@@ -83,6 +105,11 @@
             "value": -0.025817,
             "display": "3-month return vs benchmark −2.6%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.042318,
+            "vs_average": -0.033535,
+            "result": "right"
           }
         },
         "META": {
@@ -107,6 +134,11 @@
             "value": -0.167386,
             "display": "3-month return vs benchmark −16.7%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.257625,
+            "vs_average": 0.181772,
+            "result": "wrong"
           }
         },
         "V": {
@@ -135,6 +167,11 @@
             "value": -0.144472,
             "display": "3-month return vs benchmark −14.4%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.036255,
+            "vs_average": -0.039598,
+            "result": "right"
           }
         },
         "UNH": {
@@ -159,6 +196,11 @@
             "value": 1.0,
             "display": "ROE 100th percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.035448,
+            "vs_average": -0.111301,
+            "result": "wrong"
           }
         },
         "CVX": {
@@ -180,7 +222,12 @@
             "owner": "Analysts disagreed; after 2 rounds of debate, 4 of 4 agreed on Hold.",
             "standard": "Sentiment said Buy more; Fundamental said Trim. After 2 rounds of debate, 4 of 4 agents agreed on Hold."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": 0.042317,
+            "vs_average": -0.033536,
+            "result": null
+          }
         },
         "CAT": {
           "direction": "long",
@@ -208,6 +255,11 @@
             "value": 0.833,
             "display": "ROE 83rd percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.112051,
+            "vs_average": 0.036198,
+            "result": "right"
           }
         }
       }
@@ -222,6 +274,16 @@
       },
       "n_debated": 1,
       "any_mock": true,
+      "scorecard": {
+        "average_return": 0.022723,
+        "n_scored": 5,
+        "n_right": 3,
+        "hit_rate": 0.6,
+        "price_days": {
+          "start": "2024-02-29",
+          "end": "2024-03-28"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "short",
@@ -245,6 +307,11 @@
             "value": -0.065,
             "display": "news sentiment (−1 to +1) −0.07",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.017116,
+            "vs_average": -0.005607,
+            "result": "right"
           }
         },
         "META": {
@@ -269,6 +336,11 @@
             "value": -0.115428,
             "display": "3-month return vs benchmark −11.5%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.009283,
+            "vs_average": -0.032006,
+            "result": "right"
           }
         },
         "V": {
@@ -293,6 +365,11 @@
             "value": 0.285,
             "display": "news sentiment (−1 to +1) +0.28",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.012596,
+            "vs_average": -0.035319,
+            "result": "wrong"
           }
         },
         "UNH": {
@@ -317,6 +394,11 @@
             "value": 1.0,
             "display": "ROE 100th percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.00618,
+            "vs_average": -0.016544,
+            "result": "wrong"
           }
         },
         "CVX": {
@@ -334,7 +416,12 @@
             "owner": "1 of 4 analysts says Buy more. No debate needed.",
             "standard": "Economist says Buy more; Quant, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": 0.037695,
+            "vs_average": 0.014972,
+            "result": "right"
+          }
         },
         "CAT": {
           "direction": "neutral",
@@ -355,7 +442,12 @@
             "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Hold.",
             "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 4 of 4 agents agreed on Hold."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": 0.097227,
+            "vs_average": 0.074504,
+            "result": null
+          }
         }
       }
     },
@@ -369,6 +461,16 @@
       },
       "n_debated": 4,
       "any_mock": true,
+      "scorecard": {
+        "average_return": -0.051619,
+        "n_scored": 6,
+        "n_right": 3,
+        "hit_rate": 0.5,
+        "price_days": {
+          "start": "2024-03-28",
+          "end": "2024-04-30"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "long",
@@ -396,6 +498,11 @@
             "value": 0.382,
             "display": "news sentiment (−1 to +1) +0.38",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.07461,
+            "vs_average": -0.022991,
+            "result": "wrong"
           }
         },
         "META": {
@@ -424,6 +531,11 @@
             "value": 0.078567,
             "display": "3-month return vs benchmark +7.9%",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.114111,
+            "vs_average": -0.062492,
+            "result": "wrong"
           }
         },
         "V": {
@@ -448,6 +560,11 @@
             "value": 0.333,
             "display": "ROE 33rd percentile in sector",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.037516,
+            "vs_average": 0.014103,
+            "result": "wrong"
           }
         },
         "UNH": {
@@ -472,6 +589,11 @@
             "value": 0.155788,
             "display": "3-month return vs benchmark +15.6%",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.022236,
+            "vs_average": 0.029383,
+            "result": "right"
           }
         },
         "CVX": {
@@ -500,6 +622,11 @@
             "value": 0.153415,
             "display": "3-month return vs benchmark +15.3%",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.022378,
+            "vs_average": 0.073997,
+            "result": "right"
           }
         },
         "CAT": {
@@ -528,6 +655,11 @@
             "value": -0.1666,
             "display": "3-month return vs benchmark −16.7%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.083619,
+            "vs_average": -0.032,
+            "result": "right"
           }
         }
       }
@@ -542,6 +674,16 @@
       },
       "n_debated": 4,
       "any_mock": true,
+      "scorecard": {
+        "average_return": 0.037017,
+        "n_scored": 5,
+        "n_right": 3,
+        "hit_rate": 0.6,
+        "price_days": {
+          "start": "2024-04-30",
+          "end": "2024-05-31"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "long",
@@ -565,6 +707,11 @@
             "value": 0.129301,
             "display": "3-month return vs benchmark +12.9%",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.068191,
+            "vs_average": 0.031173,
+            "result": "right"
           }
         },
         "META": {
@@ -593,6 +740,11 @@
             "value": -0.079955,
             "display": "3-month return vs benchmark −8.0%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.085222,
+            "vs_average": 0.048205,
+            "result": "wrong"
           }
         },
         "V": {
@@ -621,6 +773,11 @@
             "value": 0.333,
             "display": "ROE 33rd percentile in sector",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.01621,
+            "vs_average": -0.020807,
+            "result": "right"
           }
         },
         "UNH": {
@@ -645,6 +802,11 @@
             "value": 0.305,
             "display": "news sentiment (−1 to +1) +0.30",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.024126,
+            "vs_average": -0.012891,
+            "result": "wrong"
           }
         },
         "CVX": {
@@ -673,6 +835,11 @@
             "value": 0.167,
             "display": "EPS growth 17th percentile in sector",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.016549,
+            "vs_average": -0.020468,
+            "result": "right"
           }
         },
         "CAT": {
@@ -694,7 +861,12 @@
             "owner": "Analysts disagreed; after 3 rounds of debate, 3 of 4 agreed on Hold.",
             "standard": "Fundamental and Sentiment said Buy more; Economist and Quant said Trim. After 3 rounds of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": 0.011806,
+            "vs_average": -0.025211,
+            "result": null
+          }
         }
       }
     },
@@ -708,6 +880,16 @@
       },
       "n_debated": 3,
       "any_mock": true,
+      "scorecard": {
+        "average_return": 0.016885,
+        "n_scored": 5,
+        "n_right": 2,
+        "hit_rate": 0.4,
+        "price_days": {
+          "start": "2024-05-31",
+          "end": "2024-06-28"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "short",
@@ -731,6 +913,11 @@
             "value": 0.167,
             "display": "ROE 17th percentile in sector",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.076651,
+            "vs_average": 0.059765,
+            "result": "wrong"
           }
         },
         "META": {
@@ -759,6 +946,11 @@
             "value": -0.128332,
             "display": "3-month return vs benchmark −12.8%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.081166,
+            "vs_average": 0.06428,
+            "result": "wrong"
           }
         },
         "V": {
@@ -783,6 +975,11 @@
             "value": -0.0631,
             "display": "3-month return vs benchmark −6.3%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.036666,
+            "vs_average": -0.053551,
+            "result": "right"
           }
         },
         "UNH": {
@@ -807,6 +1004,11 @@
             "value": 1.0,
             "display": "ROE 100th percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.032401,
+            "vs_average": 0.015516,
+            "result": "right"
           }
         },
         "CVX": {
@@ -828,7 +1030,12 @@
             "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
             "standard": "Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": -0.036229,
+            "vs_average": -0.053114,
+            "result": null
+          }
         },
         "CAT": {
           "direction": "long",
@@ -853,6 +1060,11 @@
             "value": 0.833,
             "display": "ROE 83rd percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": -0.016011,
+            "vs_average": -0.032896,
+            "result": "wrong"
           }
         }
       }
@@ -867,6 +1079,16 @@
       },
       "n_debated": 3,
       "any_mock": true,
+      "scorecard": {
+        "average_return": 0.015122,
+        "n_scored": 5,
+        "n_right": 4,
+        "hit_rate": 0.8,
+        "price_days": {
+          "start": "2024-06-28",
+          "end": "2024-07-31"
+        }
+      },
       "stocks": {
         "MSFT": {
           "direction": "short",
@@ -890,6 +1112,11 @@
             "value": -0.159198,
             "display": "3-month return vs benchmark −15.9%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.063989,
+            "vs_average": -0.079112,
+            "result": "right"
           }
         },
         "META": {
@@ -914,6 +1141,11 @@
             "value": -0.182055,
             "display": "3-month return vs benchmark −18.2%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": -0.058288,
+            "vs_average": -0.073411,
+            "result": "right"
           }
         },
         "V": {
@@ -942,6 +1174,11 @@
             "value": -0.235836,
             "display": "3-month return vs benchmark −23.6%",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.012192,
+            "vs_average": -0.00293,
+            "result": "right"
           }
         },
         "UNH": {
@@ -966,6 +1203,11 @@
             "value": 1.0,
             "display": "ROE 100th percentile in sector",
             "reads": "bullish"
+          },
+          "outcome": {
+            "real_return": 0.131367,
+            "vs_average": 0.116245,
+            "result": "right"
           }
         },
         "CVX": {
@@ -994,6 +1236,11 @@
             "value": 3.0,
             "display": "analyst downgrades 3",
             "reads": "bearish"
+          },
+          "outcome": {
+            "real_return": 0.025892,
+            "vs_average": 0.01077,
+            "result": "wrong"
           }
         },
         "CAT": {
@@ -1015,7 +1262,12 @@
             "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
             "standard": "Economist and Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null
+          "key_fact": null,
+          "outcome": {
+            "real_return": 0.04356,
+            "vs_average": 0.028438,
+            "result": null
+          }
         }
       }
     }

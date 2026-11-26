@@ -1,0 +1,95 @@
+{
+  "source": "yfinance",
+  "yfinance_version": "1.4.1",
+  "fetched_at": "2026-11-26T23:04:43+00:00",
+  "field": "adjusted close (auto_adjust=True)",
+  "rule": "last trading day's close on or before each date",
+  "note": "Real prices. The agents reasoned over a synthetic market, so this illustrates the feature and is not an evaluation of the agents.",
+  "tickers": [
+    "MSFT",
+    "META",
+    "V",
+    "UNH",
+    "CVX",
+    "CAT"
+  ],
+  "month_end": {
+    "2024-01-31": {
+      "trading_day": "2024-01-31",
+      "close": {
+        "MSFT": 388.5191,
+        "META": 386.4389,
+        "V": 267.1728,
+        "UNH": 482.2076,
+        "CVX": 130.3272,
+        "CAT": 290.0548
+      }
+    },
+    "2024-02-29": {
+      "trading_day": "2024-02-29",
+      "close": {
+        "MSFT": 404.9606,
+        "META": 485.9953,
+        "V": 276.8591,
+        "UNH": 465.1144,
+        "CVX": 135.8422,
+        "CAT": 322.5557
+      }
+    },
+    "2024-03-31": {
+      "trading_day": "2024-03-28",
+      "close": {
+        "MSFT": 411.892,
+        "META": 481.4837,
+        "V": 273.3719,
+        "UNH": 467.9886,
+        "CVX": 140.9628,
+        "CAT": 353.9169
+      }
+    },
+    "2024-04-30": {
+      "trading_day": "2024-04-30",
+      "close": {
+        "MSFT": 381.1607,
+        "META": 426.5412,
+        "V": 263.116,
+        "UNH": 457.5826,
+        "CVX": 144.1173,
+        "CAT": 324.3228
+      }
+    },
+    "2024-05-31": {
+      "trading_day": "2024-05-31",
+      "close": {
+        "MSFT": 407.1524,
+        "META": 462.8919,
+        "V": 267.3812,
+        "UNH": 468.6224,
+        "CVX": 146.5023,
+        "CAT": 328.1518
+      }
+    },
+    "2024-06-30": {
+      "trading_day": "2024-06-28",
+      "close": {
+        "MSFT": 438.3609,
+        "META": 500.4629,
+        "V": 257.5774,
+        "UNH": 483.8062,
+        "CVX": 141.1947,
+        "CAT": 322.8979
+      }
+    },
+    "2024-07-31": {
+      "trading_day": "2024-07-31",
+      "close": {
+        "MSFT": 410.3105,
+        "META": 471.2918,
+        "V": 260.7178,
+        "UNH": 547.3625,
+        "CVX": 144.8505,
+        "CAT": 336.9634
+      }
+    }
+  }
+}

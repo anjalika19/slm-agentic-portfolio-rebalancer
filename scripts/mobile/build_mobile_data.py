@@ -415,6 +415,41 @@ def evidence(meta: dict, ticker: str) -> dict:
     }
 
 
+# --------------------------------------------------------------------------- #
+# "Were we right?" against REAL prices (PRD D3/D4, O2)
+# --------------------------------------------------------------------------- #
+def score_month(stocks: dict, prices: dict, as_of: str, hold_end: str) -> dict:
+    """Add each stock's real holding-month return and right/wrong; return the scorecard.
+
+    O2 (approved): relative to the equal-weight average of the 6 stocks.
+    Buy more is right if the stock beat the average, Trim if it lagged it.
+    Hold is not scored.
+    """
+    start, end = prices["month_end"][as_of], prices["month_end"][hold_end]
+    returns = {t: end["close"][t] / start["close"][t] - 1 for t in stocks}
+    average = sum(returns.values()) / len(returns)
+
+    tol = 1e-9  # an exact tie with the average neither "beat" nor "lagged" it
+    n_scored = n_right = 0
+    for t, s in stocks.items():
+        rel = returns[t] - average
+        if abs(rel) < tol:
+            rel = 0.0
+        if s["direction"] == "neutral":
+            result = None
+        else:
+            right = rel > 0 if s["direction"] == "long" else rel < 0
+            result = "right" if right else "wrong"
+            n_scored += 1
+            n_right += right
+        s["outcome"] = {"real_return": round(returns[t], 6), "vs_average": round(rel, 6),
+                        "result": result}
+
+    return {"average_return": round(average, 6), "n_scored": n_scored, "n_right": n_right,
+            "hit_rate": round(n_right / n_scored, 4) if n_scored else None,
+            "price_days": {"start": start["trading_day"], "end": end["trading_day"]}}
+
+
 def check_against_pipeline(ev: Events, views: dict) -> int:
     """Cross-check: the pipeline records stock-level q in its pairwise final_view rows.
 
@@ -437,8 +472,16 @@ def check_against_pipeline(ev: Events, views: dict) -> int:
 # --------------------------------------------------------------------------- #
 # Build
 # --------------------------------------------------------------------------- #
-def build(input_path: Path, out_dir: Path) -> None:
+def build(input_path: Path, out_dir: Path, skip_prices: bool = False) -> None:
     bt = json.loads(input_path.read_text())
+    prices_path = out_dir / "prices.json"
+    prices = None
+    if not skip_prices:
+        if not prices_path.exists():
+            raise FileNotFoundError(
+                f"{prices_path} not found. Run scripts/mobile/fetch_prices.py first "
+                "(or pass --skip-prices to build without the 'were we right?' check).")
+        prices = json.loads(prices_path.read_text())
     hold_end = {m["as_of_date"]: m["hold_end"] for m in bt["per_month"]}
     universe = bt["universe"]
 
@@ -468,11 +511,14 @@ def build(input_path: Path, out_dir: Path) -> None:
 
         stats["checked"] += check_against_pipeline(ev, views)
 
+        scorecard = score_month(stocks_index, prices, as_of, hold_end[as_of]) if prices else None
+
         regime = meta["agent_inputs"]["economist"]["derived_regime"]
         months_index.append({
             "as_of": as_of, "hold_end": hold_end[as_of], "regime": regime,
             "n_debated": sum(1 for v in views.values() if v["debated"]),
             "any_mock": any(e["payload"].get("any_mock") for e in ev.of("run_finished")),
+            "scorecard": scorecard,
             "stocks": stocks_index,
         })
 
@@ -500,8 +546,16 @@ def build(input_path: Path, out_dir: Path) -> None:
         "round_titles": ROUND_TITLES,
         "labels": LABELS,
         "latest": months_index[-1]["as_of"],
+        "prices": None if not prices else {k: prices[k] for k in
+                                           ("source", "fetched_at", "field", "rule", "note")},
+        "scorecard_overall": None,
         "months": months_index,
     }
+    if prices:
+        scored = sum(m["scorecard"]["n_scored"] for m in months_index)
+        right = sum(m["scorecard"]["n_right"] for m in months_index)
+        index["scorecard_overall"] = {"n_scored": scored, "n_right": right,
+                                      "hit_rate": round(right / scored, 4) if scored else None}
     (out_dir / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2))
 
     # ---- report ----
@@ -512,14 +566,22 @@ def build(input_path: Path, out_dir: Path) -> None:
         print(f"Wrote {f.relative_to(REPO) if f.is_relative_to(REPO) else f} ({f.stat().st_size / 1024:.0f} KB)")
     print(f"Checks: {n} stock-months labelled; {stats['checked']} matched the pipeline's final_view q; "
           f"{stats['restored']}/{stats['openings']} truncated openings restored to full text.")
+    if prices:
+        o = index["scorecard_overall"]
+        print(f"Were we right ({prices['source']} prices, fetched {prices['fetched_at']}): "
+              f"{o['n_right']}/{o['n_scored']} scored calls right ({o['hit_rate']:.0%}); Holds not scored.")
+    else:
+        print("Skipped prices: 'were we right?' fields are empty.")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--skip-prices", action="store_true",
+                    help="build without prices.json (no 'were we right?' check)")
     args = ap.parse_args()
-    build(args.input.resolve(), args.out.resolve())
+    build(args.input.resolve(), args.out.resolve(), skip_prices=args.skip_prices)
 
 
 if __name__ == "__main__":

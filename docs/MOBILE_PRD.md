@@ -218,7 +218,8 @@ The existing project has **no database**: run logs are JSON files. **No existing
       final_votes: { accepts: number, eligible: number } | null,
       why: { owner: string,      // short, count-based (owners)
              standard: string }, // full, named agents (PM, Learner)
-      key_fact: { agent, name, label, value, display, reads } | null  // a number that supports the call
+      key_fact: { agent, name, label, value, display, reads } | null, // a number that supports the call
+      outcome: { real_return, vs_average, result } // from real prices (7.3)
     }}
   }]
 }
@@ -245,14 +246,21 @@ The existing project has **no database**: run logs are JSON files. **No existing
 }
 ```
 
-**7.3 `prices.json`**: from yfinance (a few KB)
+**7.3 `prices.json`**: from yfinance (~2 KB), written by `scripts/mobile/fetch_prices.py`, run once and committed
 ```ts
 {
-  source: "yfinance", fetched_at: "2026-11-XX", field: "Adj Close",
-  month_end: { [ticker]: { "2024-01-31": 397.58, ... "2024-07-31": ... } }
+  source: "yfinance", yfinance_version: "1.4.1", fetched_at: ISO string,
+  field: "adjusted close (auto_adjust=True)",
+  rule: "last trading day's close on or before each date",
+  month_end: { "2024-03-31": { trading_day: "2024-03-28", close: { MSFT: 411.89, ... } }, ... }
 }
 ```
-Returns for each holding period are computed from these prices, either in the script or in the app. Both are cheap.
+Returns and scoring are computed in `build_mobile_data.py`, not in the app. The scoring rule is O2: relative to the 6-stock average over the holding month, Hold not scored, and an exact tie counts as neither beat nor lagged. The script adds:
+- per stock: `outcome: { real_return, vs_average, result: "right" | "wrong" | null }`;
+- per month: `scorecard: { average_return, n_scored, n_right, hit_rate, price_days }`;
+- in the index: `scorecard_overall` and `prices` metadata.
+
+First fetch (2026-11-26): **18 of 31 scored calls right (58%)**. That's within coin-flip range for 31 calls (§9, item 5), and the agents saw a synthetic market (§9, item 4).
 
 **7.4 On-device (AsyncStorage)**
 | Key | Value |
@@ -298,7 +306,17 @@ These are implemented in `scripts/mobile/build_mobile_data.py`:
 1. **The debate text is templated, and these runs are all we have.** The example runs used deterministic mock agents (`used_mock=true`), so messages are formulaic. No real model logs exist (D13). The build script should still be written so a real run could be dropped in later.
 2. **In this data, the debate never changes a label.** With no calibration history, `debate_update_alpha` is 0, so every committed view equals Phase 1. The app is honest about this: the label follows the committed view (D9), and the PM view shows where the debate leaned. A reviewer could reasonably ask "what is the debate for, then?" The answer is that the system deliberately doesn't trust the debate until its views have a track record. That should be stated plainly in the app and the README.
 3. **The moderator never actively rules in the example data.** Both debates that reached the end of R3 (May 2024 CAT, Sep 2024 UNH) end with `moderator_skipped`: by then no long-short conflict remained, so the last committed view was kept. The moderator ruling card (FR-9) will show that case. The case where the moderator actually picks a side can only be tested with made-up data.
-4. **"Were we right?" mixes two worlds.** The agents reasoned over a **synthetic market** (made-up prices for real tickers), and we score them against **real** prices. The scorecard is an illustration of the feature, **not an evaluation of the agents**. The app and README must say so.
+4. **"Were we right?" mixes two worlds: synthetic inputs, real outcomes.** The agents reasoned over a **synthetic market** (`provider: fixture`: real tickers, made-up prices, news and fundamentals). We score their calls against **real** yfinance prices. Measured on 2026-11-26, the two worlds are essentially unrelated:
+   - **Price levels don't match.** On 2024-06-30 the synthetic MSFT price was $130.5 (real: $438.36), UNH $805.4 (real: $483.81) and CVX $411.4 (real: $141.19). Even the "analyst" price in the sentiment package is synthetic: it's labelled `yfinance.Ticker.info (synthetic)` but isn't real.
+   - **The trends the agents saw aren't the real trends.** At 2024-06-30 the Quant agent saw a 12-month return of −27% for META and −15% for V. Both actually rose over that period.
+   - **Monthly outcomes don't line up.** Synthetic and real holding-month returns have the same sign in **17 of 36** stock-months, which is coin-flip territory. They agree on whether a stock beat the 6-stock average in only **14 of 36**. June→July: synthetic MSFT +17.7% vs real −6.4%; synthetic META +20.4% vs real −5.8%; synthetic UNH +0.6% vs real +13.1%.
+   - **The hit rate is a coincidence.** Scored against the synthetic market they actually saw, the calls are **19 of 31** right. Scored against real prices they're **18 of 31**. The totals are close, but the individual right/wrong marks differ a lot, so the real-price 58% says nothing about the agents' skill.
+
+   **What this means for the app:**
+   - The scorecard is presented as a **demonstration of the feature**, never as evidence the system works. It always shows a visible caveat ("Agents saw a simulated market; these are real prices").
+   - **Evidence panels** (PM) are labelled as the *simulated data the agents saw*. Synthetic price levels are never shown next to real prices, because a $130 MSFT beside a $438 MSFT would look like a bug.
+   - The README states the same.
+   - With a live-data run (`--provider live`), the inputs and the outcomes would come from the same world, and the scorecard would become a real (if small-sample) evaluation. That needs a live run, which is outside this project's data (D13).
 5. **Small sample.** 6 months × 6 stocks = 36 calls. A hit rate over 36 calls is noisy and shouldn't be read as skill.
 6. **Labels lose information.** "Buy more" doesn't say how much, and in the real system the optimizer, not the label, sets the tilt. We are deliberately showing a simplification of what the system would do.
 7. **"This month" is mid-2024.** The latest run is 2024-06-30, so the app will look dated. We could frame it as "Latest rebalance" rather than "This month" (see O3).
