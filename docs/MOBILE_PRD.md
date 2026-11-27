@@ -1,10 +1,10 @@
 # PRD: Agentic Rebalancer, Mobile (Expo / React Native)
 
-**Status:** Approved v1.0 (O1–O9 approved 2026-11-26)
+**Status:** Approved v1.1 (O1–O9 approved 2026-11-26; redesign D14–D20 approved 2026-11-26)
 **Date:** 2026-11-26
 **Owner:** Vani Gupta
 
-> **How to read this.** D1–D13 were chosen during scoping. Items tagged **[O1]**–**[O9]** were proposals and were all approved as proposed. They're listed in [Approved decisions](#approved-decisions-o1o9) at the end.
+> **How to read this.** D1–D13 were chosen during scoping; D14–D20 came from the redesign after the first screens were built. Items tagged **[O1]**–**[O9]** were proposals and were all approved as proposed. They're listed in [Approved decisions](#approved-decisions-o1o9) at the end.
 
 ---
 
@@ -19,24 +19,30 @@
 | D5 | Data source | **The full 6-month backtest run** (`examples/backtest_example_2024-01-31_2024-06-30.json`, 1.1 MB, 6 full monthly debates). |
 | D6 | Data loading | **Split into a small index + one lazily-loaded file per month.** Keep all the data; load only what's on screen. |
 | D7 | Login | **Local profile, no password.** Name + user type, saved on the device. |
-| D8 | User types | **Portfolio owner, Portfolio manager, Learner.** Each gets a customized experience. The PM also sees agent evidence: quant (momentum etc.), fundamental, sentiment, and the economic regime. |
+| D8 | User types | *(Learner later dropped, see D14.)* **Portfolio owner, Portfolio manager, Learner.** Each gets a customized experience. The PM also sees agent evidence: quant (momentum etc.), fundamental, sentiment, and the economic regime. |
 | D9 | Label source | **`recommended_q` / `recommended_direction`** from the final round's `agent_consensus_candidate` for debated stocks, and the Phase-1 consensus (`agent_consensus_baseline.direction`) for undebated stocks. These are the views the system actually commits to. The app uses the pipeline's own direction fields and **never recomputes direction**, so labels, details and history scoring always agree. |
 | D10 | Debates past R3 | **The moderator's ruling is mandatory** when the agents haven't reached consensus after 3 rounds. The label comes from the moderator's committed view, shown as "Decided by moderator". |
 | D11 | Portfolio ID | **Initials of the holdings + `user_id`** (e.g. `MMVUCC-7f3a`). A short `user_id` is generated locally when the profile is created and shown in the Profile screen and the This Month header. |
 | D12 | Event-based rebalancing | **Future work.** In the full design, a triggering event decides which agent goes first, and the others debate only if they disagree. That logic lives in the backend, so the app keeps the current month-end flow. |
 | D13 | Data | **Only the existing example runs.** There are no real (non-mock) model logs. |
+| D14 | Learner | **Dropped.** Two user types: Portfolio owner and Portfolio manager. Its explainers became **"How the agents decided this month"**, a collapsed card on This Month for everyone. Why: it overlapped the other two, "learn finance" is a promise the app can't keep, and it cost a third of the UI work (§9.11). |
+| D15 | First run | **An intro screen, then two setup steps.** The intro has an illustration built from the web UI's own four agent characters (`ui/app.js`, reused unchanged; Behance art can't be used, it's other artists' copyrighted work), the line "Four AI analysts debate your portfolio every month, then tell you what to do and why.", **Let's get started**, and a **DEMO PORTFOLIO** badge. Then Step 1, your name, and Step 2, your role, with the approved descriptions. |
+| D16 | PM feedback | **Per-stock agree / disagree.** On a stock's screen a PM answers "Do you agree with Trim?" Agree is saved at once. Disagree asks what you'd do instead (required), which agent you trust most (optional) and a note (optional). It's saved on the device, shown on the stock's card, and listed in Profile. Reset clears it. |
+| D17 | Plain English | **Owners get the why in plain English, backed by 2–3 numbers that support the call** (e.g. "Over the last 3 months, MSFT did 15.9% worse than the stock market as a whole."). PMs keep the numbers. **"Show the evidence" is for both roles:** owners get one plain sentence per agent, and PMs get every number each agent cited, with ✓ on those that support the call. The simulated-market caveat relies on the demo banner. There's no extra text explaining what each label means. Owners' bullets and evidence may repeat each other, and that's accepted. |
+| D18 | Index size | **`index.json` target raised to < 80 KB** (66 KB measured), kept readable. The plain sentences are what owners see first, so they belong in the startup file. |
+| D19 | Visual design | **"Bold but professional"**, inspired in spirit by neo-brutalist UIs like Lookout, with our own palette, fonts and components (nothing copied). Cream page `#FBF6EC`, white cards with a **1.5px ink outline** (`#1B2238`) and a **2px hard shadow** (no blur), and **borderless tinted label chips** (mint / lavender / blush). **Marigold `#F4B740` only on the main button.** Space Grotesk for headings, DM Mono for numbers and small labels. A matching **dark version**: navy `#141A28` with cream outlines. Arrived at in three rounds: an initial bright direction was "too loud", and a calmer second round was approved. This Month gained a hero header and Buy more / Hold / Trim count tiles. Cards and the main button "press in" to their shadow. |
+| D20 | PM view | **The PM's This Month card shows only the recommendation and how much to move**, e.g. "Trim by about 2% of the portfolio". Below it is a **Review the evidence · do you agree?** button that opens the stock with Key evidence already expanded and Your call right below. Once the PM has answered, the button becomes their verdict. The reasoning (the why-line, how it was decided, where the debate leaned) moved to the stock screen. **Size rule:** an illustrative rule from the debate's committed strength (`|q|`). The strongest call in the data counts as 3 points of the portfolio, others scale linearly and round to the nearest 0.5 (0.5–3 points). Hold gets no size. Shown to PMs only, with the rule stated on screen. **The optimizer's weights were considered and rejected:** they move in the label's direction in only 15 of 31 calls (e.g. June "Trim V" while V's weight rose to 17.8%), and D1 excludes the optimizer. **Key evidence** became an aligned table (✓ · metric · value), checked to fit at 320 px. It opens with a highlighted **"Most important evidence for ▼ Trim"** box listing the 2–3 numbers that drove the call (the stock's key facts, with the agent who cited each), then **"Everything the agents cited"** with the ✓ legend stated above the table, not in a footnote. For a Hold, the box says no single number drove the call. **Role switch** moved to the top of Profile ("your name and feedback stay as they are"), and Reset moved to the bottom under "Start over". |
 
 ---
 
 ## 1. Target user
 
-The app has three user types. The user picks one at sign-in and can switch later. They all look at the same underlying data, but each sees it at a different depth.
+The app has two user types (D14). The user picks one during setup and can switch later. They all look at the same underlying data, but each sees it at a different depth.
 
 | User type | Who they are | What they need on a phone | What can wait |
 |---|---|---|---|
-| **Portfolio owner** | Has money in the 6-stock portfolio. Not a quant. Opens the app once a month when the rebalance lands. | "What's changing, and in plain words, why?" Confidence that the call wasn't arbitrary. | Agent confidence numbers, votes, raw evidence. |
-| **Portfolio manager (PM)** | Oversees the agents and is accountable for the recommendation. Wants to sanity-check the reasoning before trusting it. | Contested and unresolved names first. Each agent's stance and the **evidence behind it**: quant (momentum/returns, volatility, factor exposure, ranks), fundamental (ratios, sector percentile ranks), sentiment (news tone, article count, analyst up/downgrades, headlines), economist (macro regime). Vote tallies. Track record. | Long-form explanations of how debate works. |
-| **Learner** | Curious about how a multi-agent debate actually reaches a decision (a student, a new analyst, or someone reviewing the project). | What each round is for, and why an agent changed its mind. What the guards do (sycophancy, self-reference, protected dissent). Why the Economist debates too: it keeps the macro picture (cycle, rates, tariffs) in the argument so the others can't ignore it. The moderator's mandatory call after R3. All explained in context. | Dense evidence tables. |
+| **Portfolio owner** | "These are your stocks and your money." Has money in the 6-stock portfolio, with no finance background. Opens the app once a month when the rebalance lands. | "What's changing, and in plain words, why?" Confidence that the call wasn't arbitrary. | Agent confidence numbers, votes, raw evidence. |
+| **Portfolio manager (PM)** | "You manage someone else's money." Oversees the agents and is accountable for the recommendation; tells us when they disagree (D16). Wants to sanity-check the reasoning before trusting it. | Contested and unresolved names first. Each agent's stance and the **evidence behind it**: quant (momentum/returns, volatility, factor exposure, ranks), fundamental (ratios, sector percentile ranks), sentiment (news tone, article count, analyst up/downgrades, headlines), economist (macro regime). Vote tallies. Track record. | Long-form explanations of how debate works. |
 
 ## 2. Problem
 
@@ -53,16 +59,19 @@ An Expo (React Native) app that turns each monthly debate into a **short, glance
 **Core flow**
 
 ```
-Welcome (name + user type)
-   └─► This Month ── tap a stock ──► Stock detail
-   │      action label per stock          • action + one-line why
-   │      [PM] contested/unresolved first  • debate replay, round by round
-   │      [PM] economic regime banner      • [PM] evidence panels (quant / fundamental / sentiment)
-   │                                       • [Learner] inline explanations of each round & guard
-   └─► History
-          list of past months ── tap ──► that month (same screens as above)
-          "were we right?" scorecard from real yfinance prices
-   └─► Profile: switch user type, reset
+Intro (illustration · one line · DEMO PORTFOLIO badge · Let's get started)
+   └─► Step 1: your name ─► Step 2: your role (owner / PM)
+          └─► This Month ── tap a stock ──► Stock detail
+          │      action label per stock          • action + why
+          │      [Owner] why + 2–3 plain-English   • [Owner] plain bullets
+          │              supporting facts          • "Show the evidence" (owner: a sentence per agent;
+          │      [PM] contested first, regime                         PM: every cited number, ✓ = supports)
+          │      "How the agents decided" (all)  • [PM] "Your call": agree / disagree ─► feedback form
+          │                                       • debate replay, round by round (next)
+          └─► History
+                 list of past months ── tap ──► that month (same screens as above)
+                 "were we right?" scorecard from real yfinance prices
+          └─► Profile: switch role, [PM] your feedback, about the data, reset
 ```
 
 **How the debate becomes a recommendation (D2)**
@@ -108,36 +117,32 @@ Each monthly run has a holding period: rebalance date → next month-end. For ex
 ### 5.1 Functional requirements
 
 **Onboarding and profile**
-- FR-1. On first launch, show a welcome screen: enter a name and pick a user type (Owner / PM / Learner), each with a one-line description.
-- FR-2. Save the profile on the device. Later launches skip the welcome screen.
-- FR-3. Profile screen: show name, user type and **portfolio ID** (`MMVUCC-<user_id>`, D11). Allow **switch user type** (takes effect immediately) and **reset** (clears the profile and returns to welcome; a new `user_id` is generated next time).
+- FR-1. On first launch, show the intro screen (D15), then Step 1 (name) and Step 2 (role: Owner / PM, each with its approved description).
+- FR-2. Save the profile on the device. Later launches skip the intro and setup.
+- FR-3. Profile screen: show name, user type and **portfolio ID** (`MMVUCC-<user_id>`, D11). Allow **switch role** (at the top, takes effect immediately, keeps name and feedback, D20), list a PM's **feedback** (D16), and **reset** (clears the profile and feedback and returns to the intro; a new `user_id` is generated next time).
 
 **This Month (home)**
 - FR-4. Show the latest rebalance date. Which month counts as "this month" is **[O3]**.
 - FR-5. List all 6 stocks with ticker, company/sector, and action label.
 - FR-6. Per user type:
-  - *Owner:* one-line plain-language reason under each stock.
-  - *PM:* sorted so **moderator-decided → debated → agreed**. Each row shows the number of rounds, the final vote tally, and a marker when the debate leaned differently from the committed view. An **economic regime banner** at the top (rate environment, risk regime, cycle).
-  - *Learner:* a short "how this month's decision was made" card at the top: 4 agents → which stocks were contested → debate → labels.
+  - *Owner:* a short reason plus 2–3 plain-English supporting facts under each stock (D17).
+  - *PM:* sorted so **moderator-decided → debated → agreed**. Each card shows the label, **how much to move** (D20) and a **Review the evidence** button (or the PM's verdict once given). The number of rounds, vote tally and "debate leaned" line are on the stock screen. An **economic regime banner** at the top (rate environment, risk regime, cycle).
+  - *Everyone:* a collapsed **"How the agents decided this month"** card (D14): 4 agents → which stocks were contested → debate → labels, using that month's numbers.
+  - *PM:* their own verdict on each stock card once given (D16).
 - FR-7. Show a clear **demo-data notice**: the run used mock agents and a synthetic market, and this is not investment advice. Exact wording to be agreed.
 
 **Stock detail**
 - FR-8. Header: ticker, action label, and the one-line why.
 - FR-9. **Debate replay** for debated stocks, grouped by round. Each message shows the agent, their direction, who they're replying to (e.g. "↩ Fundamental"), and their stance (agree / partial / disagree). The end of each round shows the vote result and who changed their mind. If R3 ends without consensus, the replay ends with a **moderator ruling card** giving the committed direction and the moderator's stated reason. The replay format is **[O7]**.
 - FR-10. Non-debated stocks: show each agent's Phase-1 view and the note "Agents agreed — no debate needed."
-- FR-11. *PM only:* **evidence panels** per stock, collapsible:
+- FR-11. **Evidence** per stock, collapsible (D17). *Owner:* one plain sentence per agent, with that agent's view. *PM:* every number each agent cited, with ✓ on those that support the call (built so far), and later these fuller panels:
   - **Quant:** trailing returns/momentum (3M excess vs benchmark, 12M), volatility, max drawdown, key factor loadings, cross-sectional ranks.
   - **Fundamental:** raw ratios (ROE, EPS growth, P/E, …) and sector percentile ranks.
   - **Sentiment:** article count, average factual and subjective sentiment, analyst upgrades/downgrades, top headlines.
   - **Economist:** macro regime and the sector stance for this stock's sector.
   - Plus each agent's confidence, the validator's hallucination rate (cited numbers traced back to inputs), and the "debate leaned X" line (§3).
-- FR-12. *Learner only:* inline explainer cards on:
-  - What each round is for: R1 share facts, R2 take a forward position, R3 break the tie.
-  - Why an agent moved: the sycophancy guard means changing direction requires citing a new fact.
-  - **Protected dissent:** the system deliberately keeps a well-supported minority view alive, based on how fresh its data is, so agents don't simply fall into conformity.
-  - What a vote threshold means (3 of 4).
-  - Why the Economist debates too.
-  - That the moderator must rule if R3 ends without consensus.
+- FR-12. *(Was Learner-only explainers, dropped with D14.)* The debate replay (FR-9) may still annotate round purposes, protected dissent and the moderator's mandatory call inline.
+- FR-12a. *PM only:* **"Your call"** on each stock (D16): Agree, or Disagree → what you'd do instead + trusted agent + note. Change and Remove are available afterwards.
 
 **History**
 - FR-13. List all 6 monthly rebalances, newest first. Each row shows the date, the labels at a glance, and that month's **hit rate** against real prices.
@@ -178,9 +183,9 @@ Each monthly run has a holding period: rebalance date → next month-end. For ex
 ## 6. In scope / out of scope
 
 **In scope**
-- Local profile with 3 user types and per-type customization
-- This Month: action labels + why
-- Stock detail: debate replay, PM evidence panels, Learner explainers
+- Intro screen + 2-step setup (name, role) and a local profile with 2 user types (D14, D15)
+- This Month: action labels + why (owners in plain English with 2–3 facts, D17), "How the agents decided" for everyone
+- Stock detail: debate replay, evidence for both roles (D17), PM "Your call" feedback (D16)
 - History of 6 months + "were we right?" scorecard from precomputed real prices
 - The two Python build scripts (data split, price fetch)
 - Offline-first data layer with lazy month loading
@@ -194,18 +199,19 @@ Each monthly run has a holding period: rebalance date → next month-end. For ex
 - Real authentication or accounts; user types are views, not permissions
 - **Live price fetching** (future work, see §9)
 - Push notifications, multiple portfolios, editing or approving the recommendation
+- Sending PM feedback anywhere: it stays on the device (D16)
 - App Store / Play Store release builds
 
 **Future work:**
 - **Event-based rebalancing (D12).** Rebalance when a triggering event happens (e.g. an earnings surprise, a rate decision, a news shock), not only at month-end. The agent that owns that event goes first, and a debate opens only if the others disagree. The app would show a feed of events and the rebalances they caused. This needs the backend to support it first.
 - Live price refresh from Yahoo's chart endpoint, with the bundled file as a fallback.
-- A real API serving the same `getIndex`/`getMonth` shapes. A push notification when a new rebalance lands. An Owner "approve this rebalance" action.
+- A real API serving the same `getIndex`/`getMonth` shapes, which also receives PM feedback and feeds it into calibration (so the system learns how much to trust the debate). A push notification when a new rebalance lands. An Owner "approve this rebalance" action.
 
 ## 7. Database additions / modifications
 
-The existing project has **no database**: run logs are JSON files. **No existing files or schemas are modified.** This version adds three generated JSON data files and one on-device key. Field names below are a proposed shape and may change during implementation.
+The existing project has **no database**: run logs are JSON files. **No existing files or schemas are modified.** This version adds three generated JSON data files and two on-device keys. Field names below are a proposed shape and may change during implementation.
 
-**7.1 `index.json`**: small, loaded at startup (target < 50 KB; the original 20 KB target was a guess, and the measured size is ~36 KB, kept indented for readability)
+**7.1 `index.json`**: small, loaded at startup (target < 80 KB, D18; measured 70 KB, kept indented for readability). Schema version 3 (it also carries `size_rule`, the sizing rule shown to PMs).
 ```ts
 {
   portfolio_initials: "MMVUCC",       // combined with the local user_id in the app (D11)
@@ -227,8 +233,9 @@ The existing project has **no database**: run logs are JSON files. **No existing
       debate_leaned: "long" | "neutral" | "short" | null,  // from unanchored_calibrated_q; null if same as direction
       final_votes: { accepts: number, eligible: number } | null,
       why: { owner: string,      // short, count-based (owners)
-             standard: string }, // full, named agents (PM, Learner)
-      key_fact: { agent, name, label, value, display, reads } | null, // a number that supports the call
+             standard: string }, // full, named agents (PM)
+      key_facts: [{ agent, name, label, value, display, reads, plain, table_label, value_text }], // 0-3 supporting numbers (D17); none for Hold
+      size: { points, text } | null,   // PM position size from the debate's strength (D20); null for Hold
       outcome: { real_return, vs_average, result } // from real prices (7.3)
     }}
   }]
@@ -249,7 +256,8 @@ The existing project has **no database**: run logs are JSON files. **No existing
     protected_dissent?: boolean           // tiebreak.dissent_protected
   }],
   moderator_ruling?: { direction, q, reason } }},  // only when R3 ended without consensus
-  phase1: { [ticker]: { [agent]: { direction, confidence, rationale } } },
+  phase1: { [ticker]: { [agent]: { direction, confidence, rationale, cited: [{ name, label, value, display, reads, plain }] } } },
+  plain_reasons: { [ticker]: { [agent]: { direction, label, text } } },  // owners' "Show the evidence" (D17)
   evidence: { [ticker]: { quant: {...}, fundamental: {...}, sentiment: {...}, economist: {...} } },
   validator: { [agent]: { hallucination_rate, n_cited } },
   raw_events: [...]                       // untouched original events (D6: nothing thrown away)
@@ -275,7 +283,8 @@ First fetch (2026-11-26): **18 of 31 scored calls right (58%)**. That's within c
 **7.4 On-device (AsyncStorage)**
 | Key | Value |
 |---|---|
-| `profile` | `{ name: string, role: "owner" \| "pm" \| "learner", user_id: string, created_at: ISO string }` |
+| `profile` | `{ name: string, role: "owner" \| "pm", user_id: string, created_at: ISO string }`. A stored "learner" profile is treated as invalid and goes through setup again (D14). |
+| `feedback` | `{ "<as_of>/<ticker>": { as_of, ticker, label_at_time, verdict: "agree" \| "disagree", preferred: direction \| null, trusted_agent: agent \| null, note (≤ 500 chars), updated_at } }` (D16). A disagreement must have `preferred`; invalid entries are dropped on load. Reset clears it. |
 
 The portfolio ID is not stored. It is always computed as `portfolio_initials + "-" + user_id`, so it can never get out of sync.
 
@@ -290,9 +299,12 @@ These are implemented in `scripts/mobile/build_mobile_data.py`:
 
   This is checked against the pipeline's own `final_view` stock q (34 of 36 stock-months can be compared, and all match).
 - **"Debate leaned"** comes from that candidate's `unanchored_calibrated_q`, using the run's own `VIEW_SPREAD_FLOOR`.
-- **Why line** is a template built from agent stances plus one key number:
-  - Owners get a short, count-based version. Owners see plain role names: Price-trend analyst, Company-finances analyst, News analyst, Economist.
-  - The key number must *support* the label: bullish for Buy more, bearish for Trim. Ambiguous metrics (volatility, factor betas, macro) are never used. Hold gets no number.
+- **Why line** is a template built from agent stances plus supporting numbers:
+  - Owners get a short, count-based version, followed by **up to 3 supporting facts in plain English** (D17). Owners see plain role names: Price-trend analyst, Company-finances analyst, News analyst, Economist.
+  - A number must *support* the label (bullish for Buy more, bearish for Trim) and have a plain-English version. Ambiguous metrics (volatility, factor betas, macro) are never used, and Hold gets no numbers.
+  - Facts are picked one per agent on the winning side first, then extras up to 3. Owners see them as plain bullets; PMs see the same facts in the "Most important evidence" box, so the two roles never contradict each other. The PM's sentence no longer repeats a number (D20).
+  - Plain sentences come from one template per metric (`PLAIN` in the script). "Similar companies" is used because the example's "sector percentile" ranks compare the 6 portfolio stocks.
+  - The Economist's numbers are macro and the same for every stock, so its plain sentence describes its stance on the stock's sector instead.
   - Fundamental values are sector percentile ranks (1.0 = best). For P/E, a higher percentile means cheaper.
 - **Truncated text:** debate openings, cut at 300 characters in the logs, are restored from the agent's full Phase-1 rationale when the prefix matches (96/96).
 - **Evidence:** each agent's input package for a stock is copied as-is.
@@ -301,12 +313,16 @@ These are implemented in `scripts/mobile/build_mobile_data.py`:
 ## 8. UI considerations
 
 - **Navigation:** bottom tabs for **This Month** and **History**. Profile sits behind an avatar button in the header. Stock detail pushes onto the stack. **[O5]**
+- **Look and feel (D19):**
+  - Every color, font and the signature card style live in one file, `mobile/src/theme.ts` (`cardStyle()`, `display()`, `mono()`), so light and dark mode stay consistent.
+  - The hard shadow uses React Native's `boxShadow` style (0.76+), which works on iOS, Android and web.
+  - Fonts are loaded with `useFonts()` behind the splash screen, falling back to the system font if they fail.
 - **Thumb-first:** primary actions and tabs in the bottom half. Rows are at least 44 pt tall.
 - **Action labels never rely on color alone:** each label has an icon and text (e.g. ▲ Buy more, ● Hold, ▼ Trim). This matters for color-blind users.
-- **Consistent agent identity with the web debate floor:** Quant blue `#3B6FD8`, Fundamental green `#1F8F62`, Sentiment orange `#E07B2C`, Economist purple `#6D4FC9`. Reusing the web UI's agent avatars (as SVG) is a nice-to-have.
+- **Consistent agent identity with the web debate floor:** Quant blue `#3B6FD8`, Fundamental green `#1F8F62`, Sentiment orange `#E07B2C`, Economist purple `#6D4FC9`. The intro illustration reuses the web UI's agent characters as SVG (D15), drawn with `react-native-svg`.
 - **Debate on a small screen:** the web uses an office scene with desks. On a phone, a vertical thread reads more naturally, with a "↩ replying to X" chip and a round stepper (R1 / R2 / R3) at the top. **[O7]**
 - **Progressive disclosure for the PM:** evidence panels are collapsed by default, so the PM view isn't a wall of numbers.
-- **Learner explainers** are dismissible, so they don't get in the way after the first read.
+- **"How the agents decided this month"** and **evidence** are collapsed by default, so they don't get in the way after the first read (D14, D17).
 - **Loading and empty states:** a skeleton while a month file loads, and a clear message for non-debated stocks.
 - **Honesty badges**, matching the web UI's `used_mock` flag: a "Demo data — mock agents, synthetic market" notice and a "Not investment advice" line.
 - **System light/dark mode and Dynamic Type** (respect the user's font size).
@@ -333,10 +349,15 @@ These are implemented in `scripts/mobile/build_mobile_data.py`:
 8. **Lazy loading in a bundled app is partly simulated.** With bundled files, all ~1.2 MB still ships inside the app. What we save is parse and memory cost at startup, not download size. A real backend would page over the network. The data layer is shaped so that swap is easy.
 9. **The local profile is not security.** Anyone holding the phone can switch user type. That's fine because user types are views, not permissions.
 10. **yfinance is unofficial.** It scrapes Yahoo and can change. That's why we precompute and commit the output. Adjusted close vs close changes returns slightly, so we'll use adjusted close and state it.
-11. **Three user types roughly triple the UI surface.** To keep this manageable, all three share the same screens and components, and user type only toggles sections on and off. There are no separate screen trees.
+11. **User types multiply the UI surface.** This was one reason the Learner was dropped (D14). The two remaining types share the same screens and components, and the role only toggles sections on and off. There are no separate screen trees.
 12. **"Buy more / Trim" sounds like advice.** The demo disclaimer must be visible, not buried.
 13. **Tooling:** this machine has **Node 25**, which is not an LTS release. Expo targets LTS Node (20/22/24), so we may need to switch versions during setup.
 14. **Expo Go limits libraries** to those in the Expo SDK. That's fine for this scope, but anything outside it would need a development build.
+
+15. **Plain-English sentences state "facts" about real companies from simulated data** (D17). For example, "MSFT did 15.9% worse than the stock market", when real MSFT rose over that period. Approved trade-off: the sentences stay clean, and the demo banner on the same screen carries the caveat. If the app ever ran on live data (`--provider live`), this risk would go away.
+16. **PM feedback goes nowhere yet** (D16). It's stored only on the device: the pipeline never sees it, reinstalling the app loses it, and Reset clears it. Its value today is showing the flow and what a PM would want to say. Feeding it into calibration is future work (§6).
+17. **Owners may read the same sentence twice:** once as a bullet and once in "Show the evidence", because both use each agent's headline number. This was accepted (D17): the bullets are "the strongest numbers", and the evidence is "who said what".
+18. **Dropping the Learner** (D14) removes the most explicit teaching of the debate's mechanics: round purposes, guards, protected dissent. "How the agents decided" and the upcoming debate replay carry the essentials.
 
 ---
 

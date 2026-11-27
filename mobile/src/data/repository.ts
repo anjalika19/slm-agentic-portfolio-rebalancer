@@ -18,7 +18,7 @@ import { monthLoaders } from './month-loaders.generated';
 import type { IndexFile, ISODate, MonthFile } from './types';
 
 /** Must match SCHEMA_VERSION in scripts/mobile/build_mobile_data.py. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 3;
 
 let indexPromise: Promise<IndexFile> | null = null;
 const monthPromises = new Map<ISODate, Promise<MonthFile>>();

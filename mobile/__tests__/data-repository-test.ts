@@ -6,7 +6,7 @@
  */
 jest.mock('../src/data/month-loaders.generated', () => ({
   monthLoaders: {
-    '2024-06-30': jest.fn(() => ({ schema_version: 1, as_of: '2024-06-30' })),
+    '2024-06-30': jest.fn(() => ({ schema_version: 3, as_of: '2024-06-30' })),
     '2099-01-31': jest.fn(() => ({ schema_version: 99, as_of: '2099-01-31' })),
   },
 }));
@@ -69,7 +69,7 @@ describe('getIndex', () => {
     const { repo } = freshRepository();
     const first = repo.getIndex();
     expect(repo.getIndex()).toBe(first);
-    await expect(first).resolves.toHaveProperty('schema_version', 1);
+    await expect(first).resolves.toHaveProperty('schema_version', 3);
   });
 });
 

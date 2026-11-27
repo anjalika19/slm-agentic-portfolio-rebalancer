@@ -40,7 +40,7 @@ REPO = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = REPO / "examples" / "backtest_example_2024-01-31_2024-06-30.json"
 DEFAULT_OUT = REPO / "mobile" / "assets" / "data"
 DEFAULT_LOADERS = REPO / "mobile" / "src" / "data" / "month-loaders.generated.ts"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 3  # 2: key_facts + plain_reasons; 3: PM position size
 
 AGENTS = ["economist", "quant", "fundamental", "sentiment"]  # Economist runs first
 LABELS = {"long": "Buy more", "neutral": "Hold", "short": "Trim"}
@@ -130,14 +130,144 @@ METRICS = {
 }
 
 
-def describe_metric(name: str, value: float) -> dict:
+# --------------------------------------------------------------------------- #
+# Plain English for portfolio owners (approved): one sentence per metric.
+# The simulated-market caveat is carried by the app's demo banner (approved).
+#
+# The "sector percentile" ranks in the example data are computed across the
+# portfolio's own stocks, so sentences say "similar companies", not "its industry".
+# --------------------------------------------------------------------------- #
+def _abs_pct(v: float) -> str:
+    return f"{abs(v) * 100:.1f}%"
+
+
+def _rank(p: float, what: str) -> str:
+    """Percentile rank (1.0 = best) as words plus a number."""
+    if p >= 0.999:
+        return f"is the best of the similar companies we compared it with for {what}"
+    if abs(p - 0.5) < 1e-9:
+        return f"is in the middle of similar companies for {what}"
+    if p > 0.5:
+        return f"ranks in the top {round((1 - p) * 100)}% of similar companies for {what}"
+    return f"ranks in the bottom {round(p * 100)}% of similar companies for {what}"
+
+
+def _news_tone(v: float) -> str:
+    if v >= 0.15:
+        return "mostly positive"
+    if v >= 0.05:
+        return "slightly positive"
+    if v > -0.05:
+        return "mixed"
+    if v > -0.15:
+        return "slightly negative"
+    return "mostly negative"
+
+
+def _analysts(n: float, t: str, verb: str) -> str:
+    n = int(n)
+    if n == 0:
+        return f"No professional analysts {verb} their rating on {t} this month."
+    return f"{n} professional analyst{'s' if n != 1 else ''} {verb} their rating on {t} this month."
+
+
+def _excess_3m(v: float, t: str) -> str:
+    if round(abs(v) * 100, 1) == 0:
+        return f"Over the last 3 months, {t} moved in line with the stock market as a whole."
+    return (f"Over the last 3 months, {t} did {_abs_pct(v)} {'better' if v > 0 else 'worse'} "
+            "than the stock market as a whole.")
+
+
+def _ret_12m(v: float, t: str) -> str:
+    if round(abs(v) * 100, 1) == 0:
+        return f"Over the past year, {t}'s share price barely moved."
+    return f"Over the past year, {t}'s share price {'rose' if v > 0 else 'fell'} {_abs_pct(v)}."
+
+
+def _upside(v: float, t: str) -> str:
+    if round(abs(v) * 100, 1) == 0:
+        return f"Professional analysts expect {t}'s share price to stay about where it is."
+    return (f"Professional analysts expect {t}'s share price to {'rise' if v > 0 else 'fall'} "
+            f"about {_abs_pct(v)} from here.")
+
+
+def _style_trends(v: float, t: str) -> str:
+    effect = f"working in {t}'s favour" if v > 0 else f"working against {t}"
+    return ("Current market trends (such as whether investors prefer cheaper or faster-growing "
+            f"companies) are {effect}.")
+
+
+# name -> function(value, ticker) -> sentence (None = no plain version; not shown to owners)
+PLAIN = {
+    "excess_ret_3m_vs_benchmark": _excess_3m,
+    "ret_12m": _ret_12m,
+    "alpha_annualized": lambda v, t: (
+        f"Even after allowing for how the whole market moved, {t} has done about {_abs_pct(v)} "
+        f"a year {'better' if v > 0 else 'worse'} than expected."),
+    "net_style_factor_support": lambda v, t: _style_trends(v, t),
+    "vol_252d": lambda v, t: f"{t}'s share price typically swings by about {_abs_pct(v)} over a year.",
+    "roe": lambda v, t: f"{t} {_rank(v, 'turning its money into profit')}.",
+    "eps_growth_ttm": lambda v, t: f"{t} {_rank(v, 'how fast its profits are growing')}.",
+    "pe_ratio": lambda v, t: f"{t} {_rank(v, 'how cheap its shares are compared with its profits')}.",
+    "implied_upside": _upside,
+    "relevance_weighted_sentiment": lambda v, t: (
+        f"Recent news about {t} has been {_news_tone(v)} "
+        f"(a score of {num2(v)} on a scale from −1 to +1)."),
+    "surviving_article_count": lambda v, t: f"We read {int(v)} news articles about {t} this month.",
+    "analyst_upgrades": lambda v, t: _analysts(v, t, "raised"),
+    "analyst_downgrades": lambda v, t: _analysts(v, t, "lowered"),
+}
+
+
+def describe_metric(name: str, value: float, ticker: str) -> dict:
     if name not in METRICS:
         raise KeyError(f"No readable name for cited metric '{name}'. Add it to METRICS.")
     label, fmt, polarity, centre = METRICS[name]
     signal = (value - centre) * polarity  # >0 bullish, <0 bearish, 0 = no signal
     reads = "bullish" if signal > 0 else "bearish" if signal < 0 else "neutral"
+    plain = PLAIN[name](value, ticker) if name in PLAIN else None
+    # Compact pieces for the PM's evidence table: label on the left, value on the right.
+    if fmt is ordinal_pctile:
+        n = round(value * 100)
+        suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        short_label, value_text = f"{label}, sector rank", f"{n}{suffix} pctl"
+    else:
+        short_label, value_text = label, fmt(value)
     return {"name": name, "label": label, "value": value,
-            "display": f"{label} {fmt(value)}", "reads": reads}
+            "display": f"{label} {fmt(value)}", "reads": reads, "plain": plain,
+            "table_label": short_label, "value_text": value_text}
+
+
+CYCLE_WORDS = {"expansion": "a growing economy", "mid_cycle": "an economy in mid-cycle",
+               "contraction": "a shrinking economy"}
+STANCE_WORDS = {"overweight": "favour", "neutral": "neither help nor hurt",
+                "underweight": "work against"}
+
+
+def plain_reasons(p1: dict, ticker: str, sector: str, stance: str | None, regime: dict) -> dict:
+    """One plain sentence per agent, for owners' "Show the evidence" (approved).
+
+    Each agent's sentence uses its first cited number that points the same way as
+    its own view (for a neutral agent, its first number with a plain version).
+    The Economist's numbers are macro and identical for every stock, so its
+    sentence describes its stance on the stock's sector instead.
+    """
+    out = {}
+    for agent in AGENTS:
+        view = p1[agent]
+        if agent == "economist":
+            cycle = CYCLE_WORDS.get(regime["cycle"], regime["cycle"].replace("_", " "))
+            text = (f"With interest rates {regime['rate_environment']}, markets {regime['risk_regime']} "
+                    f"and {cycle}, conditions {STANCE_WORDS.get(stance or 'neutral', 'neither help nor hurt')} "
+                    f"{sector} companies like {ticker}.")
+        else:
+            wanted = {"long": "bullish", "short": "bearish"}.get(view["direction"])
+            candidates = [c for c in view["cited"] if c["plain"]]
+            match = [c for c in candidates if wanted is None or c["reads"] == wanted]
+            pick = (match or candidates or [None])[0]
+            text = pick["plain"] if pick else None
+        out[agent] = {"direction": view["direction"], "label": LABELS[view["direction"]], "text": text}
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -237,7 +367,7 @@ def phase1_views(ev: Events, ticker: str) -> dict:
             "direction": p["direction"],
             "confidence": p["confidence"],
             "rationale": p["rationale"],
-            "cited": [describe_metric(c["name"], c["value"]) for c in p["cited_values"]],
+            "cited": [describe_metric(c["name"], c["value"], ticker) for c in p["cited_values"]],
         }
     missing = set(AGENTS) - set(out)
     if missing:
@@ -248,32 +378,40 @@ def phase1_views(ev: Events, ticker: str) -> dict:
 # --------------------------------------------------------------------------- #
 # One-line "why": template from agent stances + one key number (approved)
 # --------------------------------------------------------------------------- #
-def key_fact(view: dict, p1: dict) -> dict | None:
-    """One cited number that supports the call (approved rule).
+def key_facts(view: dict, p1: dict, limit: int = 3) -> list[dict]:
+    """Up to `limit` cited numbers that support the call (approved rules).
 
-    * Hold gets no number.
+    * Hold gets no numbers.
     * Winning side = agents whose Phase-1 direction equals the committed direction,
       stock-specific agents before the Economist, then most confident first.
-    * Take the first number (in the agent's own citation order) that reads the
-      same way as the label: bullish for Buy more, bearish for Trim.
-    * If nothing qualifies, no number.
+    * A number qualifies if it reads the same way as the label (bullish for
+      Buy more, bearish for Trim) and has a plain-English version for owners.
+    * First pass: one number from each winning agent (variety builds trust);
+      second pass: fill up to `limit` with their other qualifying numbers.
     """
     wanted = {"long": "bullish", "short": "bearish"}.get(view["direction"])
     if wanted is None:
-        return None
+        return []
     side = [a for a in AGENTS if p1[a]["direction"] == view["direction"]]
     side.sort(key=lambda a: (a == "economist", -p1[a]["confidence"]))
-    for agent in side:
-        for cited in p1[agent]["cited"]:
-            if cited["reads"] == wanted:
-                return {"agent": agent, **cited}
-    return None
+    qualifying = {a: [c for c in p1[a]["cited"] if c["reads"] == wanted and c["plain"]] for a in side}
+
+    picked: list[dict] = []
+    for agent in side:  # pass 1: one per agent
+        if qualifying[agent] and len(picked) < limit:
+            picked.append({"agent": agent, **qualifying[agent][0]})
+    for agent in side:  # pass 2: fill
+        for cited in qualifying[agent][1:]:
+            if len(picked) < limit:
+                picked.append({"agent": agent, **cited})
+    return picked
 
 
-def why_line_owner(view: dict, p1: dict, fact: dict | None) -> str:
+def why_line_owner(view: dict, p1: dict) -> str:
     """Short, count-based version for portfolio owners (approved).
 
     Agent names are left out here; the debate screen shows who said what.
+    The supporting numbers are shown separately, as plain-English bullets.
     """
     label = LABELS[view["direction"]]
     n = view["rounds"]
@@ -292,13 +430,15 @@ def why_line_owner(view: dict, p1: dict, fact: dict | None) -> str:
         text = f"Analysts disagreed for {rounds_txt}; the moderator kept {label}."
     else:
         text = f"Analysts were still split after {rounds_txt}; the moderator ruled {label}."
-    if fact:
-        text += f" {cap(fact['display'])}."
     return text
 
 
-def why_line(view: dict, p1: dict, fact: dict | None, names: dict) -> str:
-    """Full, named version for PMs and Learners."""
+def why_line(view: dict, p1: dict, names: dict) -> str:
+    """Full, named version for PMs: who said what and how it was settled.
+
+    No number is appended: the PM's stock screen shows the supporting numbers in
+    its "Most important evidence" box, so repeating one here was redundant (D20).
+    """
     def group(direction: str) -> list[str]:
         return [names[a] for a in AGENTS if p1[a]["direction"] == direction]
 
@@ -329,9 +469,6 @@ def why_line(view: dict, p1: dict, fact: dict | None, names: dict) -> str:
                     f"split between Buy more and Trim, so the moderator kept {label}.")
         else:
             text = f"{split} Still split after {rounds_txt}, so the moderator ruled {label}."
-
-    if fact:
-        text += f" {names[fact['agent']]}: {fact['display']}."
     return text
 
 
@@ -421,6 +558,28 @@ def evidence(meta: dict, ticker: str) -> dict:
 # --------------------------------------------------------------------------- #
 # "Were we right?" against REAL prices (PRD D3/D4, O2)
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# PM position size (approved, D20): an illustrative rule from the debate's
+# strength, NOT the optimizer (D1). The optimizer's recorded weights move in the
+# label's direction in only 15 of 31 calls, so they would contradict the labels.
+# --------------------------------------------------------------------------- #
+SIZE_MAX_POINTS = 3.0  # the strongest call in the data maps to 3 points of the portfolio
+SIZE_RULE = ("Illustrative sizing from the strength of the agents' committed view (q): "
+             "the strongest call in this data = 3 points of the portfolio, others scaled "
+             "linearly and rounded to the nearest 0.5. Not the optimizer's weights.")
+
+
+def position_size(direction: str, q: float, q_max: float) -> dict | None:
+    """'Trim by about 2% of the portfolio' / 'Buy about 2.5% more'. None for Hold."""
+    if direction == "neutral" or q_max <= 0:
+        return None
+    points = max(0.5, round(abs(q) / q_max * SIZE_MAX_POINTS * 2) / 2)  # nearest 0.5, at least 0.5
+    amount = f"{points:g}%"
+    text = (f"Buy about {amount} more of the portfolio" if direction == "long"
+            else f"Trim by about {amount} of the portfolio")
+    return {"points": points, "text": text}
+
+
 def score_month(stocks: dict, prices: dict, as_of: str, hold_end: str) -> dict:
     """Add each stock's real holding-month return and right/wrong; return the scorecard.
 
@@ -527,17 +686,24 @@ def build(input_path: Path, out_dir: Path, skip_prices: bool = False,
         for t in universe:
             view = committed_view(ev, t, floor)
             p1 = phase1_views(ev, t)
-            fact = key_fact(view, p1)
+            facts = key_facts(view, p1)
             views[t] = view
             stocks_index[t] = {
                 **view,
                 "label": LABELS[view["direction"]],
-                "why": {"owner": why_line_owner(view, p1, fact),
-                        "standard": why_line(view, p1, fact, AGENT_NAMES["standard"])},
-                "key_fact": fact,
+                "why": {"owner": why_line_owner(view, p1),
+                        "standard": why_line(view, p1, AGENT_NAMES["standard"])},
+                "key_facts": facts,  # 0-3 supporting numbers, each with a plain-English sentence
             }
-            stocks_detail[t] = {"phase1": p1, "debate": debate_thread(ev, t, p1, stats),
-                                "evidence": evidence(meta, t)}
+            econ = meta["agent_inputs"]["economist"]
+            sector = econ["universe_sector_mapping"][t]
+            stocks_detail[t] = {
+                "phase1": p1,
+                "plain_reasons": plain_reasons(p1, t, sector, econ["sector_stances"].get(sector),
+                                               econ["derived_regime"]),
+                "debate": debate_thread(ev, t, p1, stats),
+                "evidence": evidence(meta, t),
+            }
 
         stats["checked"] += check_against_pipeline(ev, views)
 
@@ -565,6 +731,12 @@ def build(input_path: Path, out_dir: Path, skip_prices: bool = False,
         (out_dir / "months" / f"{as_of}.json").write_text(
             json.dumps(month_file, ensure_ascii=False, separators=(",", ":")))
 
+    # Sizes need the strongest call across ALL months, so they're added last.
+    q_max = max(abs(st["q"]) for m in months_index for st in m["stocks"].values())
+    for m in months_index:
+        for st in m["stocks"].values():
+            st["size"] = position_size(st["direction"], st["q"], q_max)
+
     index = {
         "schema_version": SCHEMA_VERSION,
         "generated_from": str(input_path.relative_to(REPO)) if input_path.is_relative_to(REPO) else str(input_path),
@@ -575,6 +747,7 @@ def build(input_path: Path, out_dir: Path, skip_prices: bool = False,
         "agent_names": AGENT_NAMES,
         "round_titles": ROUND_TITLES,
         "labels": LABELS,
+        "size_rule": SIZE_RULE,
         "latest": months_index[-1]["as_of"],
         "prices": None if not prices else {k: prices[k] for k in
                                            ("source", "fetched_at", "field", "rule", "note")},

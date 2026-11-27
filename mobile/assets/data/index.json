@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 3,
   "generated_from": "examples/backtest_example_2024-01-31_2024-06-30.json",
   "portfolio_initials": "MMVUCC",
   "universe": [
@@ -48,6 +48,7 @@
     "neutral": "Hold",
     "short": "Trim"
   },
+  "size_rule": "Illustrative sizing from the strength of the agents' committed view (q): the strongest call in this data = 3 points of the portfolio, others scaled linearly and rounded to the nearest 0.5. Not the optimizer's weights.",
   "latest": "2024-06-30",
   "prices": {
     "source": "yfinance",
@@ -95,21 +96,41 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −2.6%.",
-            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −2.6%."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.025817,
-            "display": "3-month return vs benchmark −2.6%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.025817,
+              "display": "3-month return vs benchmark −2.6%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, MSFT did 2.6% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−2.6%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": -0.015212,
+              "display": "net style-factor support −1.5%",
+              "reads": "bearish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working against MSFT.",
+              "table_label": "net style-factor support",
+              "value_text": "−1.5%"
+            }
+          ],
           "outcome": {
             "real_return": 0.042318,
             "vs_average": -0.033535,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "META": {
@@ -124,21 +145,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "2 of 4 analysts say Trim. No debate needed. 3-month return vs benchmark −16.7%.",
-            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −16.7%."
+            "owner": "2 of 4 analysts say Trim. No debate needed.",
+            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.167386,
-            "display": "3-month return vs benchmark −16.7%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.167386,
+              "display": "3-month return vs benchmark −16.7%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, META did 16.7% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−16.7%"
+            },
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.167,
+              "display": "ROE 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "META ranks in the bottom 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.154044,
+              "display": "12-month return −15.4%",
+              "reads": "bearish",
+              "plain": "Over the past year, META's share price fell 15.4%.",
+              "table_label": "12-month return",
+              "value_text": "−15.4%"
+            }
+          ],
           "outcome": {
             "real_return": 0.257625,
             "vs_average": 0.181772,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.5,
+            "text": "Trim by about 1.5% of the portfolio"
           }
         },
         "V": {
@@ -157,21 +209,52 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −14.4%.",
-            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −14.4%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim.",
+            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.144472,
-            "display": "3-month return vs benchmark −14.4%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.144472,
+              "display": "3-month return vs benchmark −14.4%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, V did 14.4% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−14.4%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.045301,
+              "display": "12-month return −4.5%",
+              "reads": "bearish",
+              "plain": "Over the past year, V's share price fell 4.5%.",
+              "table_label": "12-month return",
+              "value_text": "−4.5%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": -0.011868,
+              "display": "net style-factor support −1.2%",
+              "reads": "bearish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working against V.",
+              "table_label": "net style-factor support",
+              "value_text": "−1.2%"
+            }
+          ],
           "outcome": {
             "real_return": 0.036255,
             "vs_average": -0.039598,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "UNH": {
@@ -186,21 +269,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "2 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
-            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+            "owner": "2 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 1.0,
-            "display": "ROE 100th percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.327,
+              "display": "news sentiment (−1 to +1) +0.33",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.33 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.33"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 1.0,
+              "display": "EPS growth 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "100th pctl"
+            }
+          ],
           "outcome": {
             "real_return": -0.035448,
             "vs_average": -0.111301,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.5,
+            "text": "Buy about 1.5% more of the portfolio"
           }
         },
         "CVX": {
@@ -222,12 +336,13 @@
             "owner": "Analysts disagreed; after 2 rounds of debate, 4 of 4 agreed on Hold.",
             "standard": "Sentiment said Buy more; Fundamental said Trim. After 2 rounds of debate, 4 of 4 agents agreed on Hold."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": 0.042317,
             "vs_average": -0.033536,
             "result": null
-          }
+          },
+          "size": null
         },
         "CAT": {
           "direction": "long",
@@ -245,21 +360,52 @@
           "debate_leaned": null,
           "label": "Buy more",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more. ROE 83rd percentile in sector.",
-            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more. Fundamental: ROE 83rd percentile in sector."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 0.833,
-            "display": "ROE 83rd percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.833,
+              "display": "ROE 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "CAT ranks in the top 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "83rd pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "analyst_upgrades",
+              "label": "analyst upgrades",
+              "value": 2.0,
+              "display": "analyst upgrades 2",
+              "reads": "bullish",
+              "plain": "2 professional analysts raised their rating on CAT this month.",
+              "table_label": "analyst upgrades",
+              "value_text": "2"
+            },
+            {
+              "agent": "fundamental",
+              "name": "pe_ratio",
+              "label": "valuation (P/E, higher = cheaper)",
+              "value": 0.833,
+              "display": "valuation (P/E, higher = cheaper) 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "CAT ranks in the top 17% of similar companies for how cheap its shares are compared with its profits.",
+              "table_label": "valuation (P/E, higher = cheaper), sector rank",
+              "value_text": "83rd pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.112051,
             "vs_average": 0.036198,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Buy about 0.5% more of the portfolio"
           }
         }
       }
@@ -297,21 +443,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. News sentiment (−1 to +1) −0.07.",
-            "standard": "Sentiment says Trim; Economist, Quant and Fundamental say Hold. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) −0.07."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Sentiment says Trim; Economist, Quant and Fundamental say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "sentiment",
-            "name": "relevance_weighted_sentiment",
-            "label": "news sentiment (−1 to +1)",
-            "value": -0.065,
-            "display": "news sentiment (−1 to +1) −0.07",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": -0.065,
+              "display": "news sentiment (−1 to +1) −0.07",
+              "reads": "bearish",
+              "plain": "Recent news about MSFT has been slightly negative (a score of −0.07 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "−0.07"
+            },
+            {
+              "agent": "sentiment",
+              "name": "analyst_downgrades",
+              "label": "analyst downgrades",
+              "value": 3.0,
+              "display": "analyst downgrades 3",
+              "reads": "bearish",
+              "plain": "3 professional analysts lowered their rating on MSFT this month.",
+              "table_label": "analyst downgrades",
+              "value_text": "3"
+            },
+            {
+              "agent": "sentiment",
+              "name": "implied_upside",
+              "label": "upside to analyst target",
+              "value": -0.0109,
+              "display": "upside to analyst target −1.1%",
+              "reads": "bearish",
+              "plain": "Professional analysts expect MSFT's share price to fall about 1.1% from here.",
+              "table_label": "upside to analyst target",
+              "value_text": "−1.1%"
+            }
+          ],
           "outcome": {
             "real_return": 0.017116,
             "vs_average": -0.005607,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "META": {
@@ -326,21 +503,41 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −11.5%.",
-            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −11.5%."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.115428,
-            "display": "3-month return vs benchmark −11.5%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.115428,
+              "display": "3-month return vs benchmark −11.5%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, META did 11.5% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−11.5%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.169026,
+              "display": "12-month return −16.9%",
+              "reads": "bearish",
+              "plain": "Over the past year, META's share price fell 16.9%.",
+              "table_label": "12-month return",
+              "value_text": "−16.9%"
+            }
+          ],
           "outcome": {
             "real_return": -0.009283,
             "vs_average": -0.032006,
             "result": "right"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Trim by about 1% of the portfolio"
           }
         },
         "V": {
@@ -355,21 +552,41 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "2 of 4 analysts say Buy more. No debate needed. News sentiment (−1 to +1) +0.28.",
-            "standard": "Economist and Sentiment say Buy more; Quant and Fundamental say Hold. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) +0.28."
+            "owner": "2 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Economist and Sentiment say Buy more; Quant and Fundamental say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "sentiment",
-            "name": "relevance_weighted_sentiment",
-            "label": "news sentiment (−1 to +1)",
-            "value": 0.285,
-            "display": "news sentiment (−1 to +1) +0.28",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.285,
+              "display": "news sentiment (−1 to +1) +0.28",
+              "reads": "bullish",
+              "plain": "Recent news about V has been mostly positive (a score of +0.28 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.28"
+            },
+            {
+              "agent": "sentiment",
+              "name": "analyst_upgrades",
+              "label": "analyst upgrades",
+              "value": 1.0,
+              "display": "analyst upgrades 1",
+              "reads": "bullish",
+              "plain": "1 professional analyst raised their rating on V this month.",
+              "table_label": "analyst upgrades",
+              "value_text": "1"
+            }
+          ],
           "outcome": {
             "real_return": -0.012596,
             "vs_average": -0.035319,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Buy about 1% more of the portfolio"
           }
         },
         "UNH": {
@@ -384,21 +601,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "2 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
-            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+            "owner": "2 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Fundamental and Sentiment say Buy more; Economist and Quant say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 1.0,
-            "display": "ROE 100th percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.175,
+              "display": "news sentiment (−1 to +1) +0.17",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.17 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.17"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 1.0,
+              "display": "EPS growth 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "100th pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.00618,
             "vs_average": -0.016544,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.5,
+            "text": "Buy about 1.5% more of the portfolio"
           }
         },
         "CVX": {
@@ -416,11 +664,15 @@
             "owner": "1 of 4 analysts says Buy more. No debate needed.",
             "standard": "Economist says Buy more; Quant, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": 0.037695,
             "vs_average": 0.014972,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Buy about 0.5% more of the portfolio"
           }
         },
         "CAT": {
@@ -442,12 +694,13 @@
             "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Hold.",
             "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 4 of 4 agents agreed on Hold."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": 0.097227,
             "vs_average": 0.074504,
             "result": null
-          }
+          },
+          "size": null
         }
       }
     },
@@ -488,21 +741,52 @@
           "debate_leaned": null,
           "label": "Buy more",
           "why": {
-            "owner": "Analysts disagreed; after 2 rounds of debate, 3 of 4 agreed on Buy more. News sentiment (−1 to +1) +0.38.",
-            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 2 rounds of debate, 3 of 4 agents agreed on Buy more. Sentiment: news sentiment (−1 to +1) +0.38."
+            "owner": "Analysts disagreed; after 2 rounds of debate, 3 of 4 agreed on Buy more.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. After 2 rounds of debate, 3 of 4 agents agreed on Buy more."
           },
-          "key_fact": {
-            "agent": "sentiment",
-            "name": "relevance_weighted_sentiment",
-            "label": "news sentiment (−1 to +1)",
-            "value": 0.382,
-            "display": "news sentiment (−1 to +1) +0.38",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.382,
+              "display": "news sentiment (−1 to +1) +0.38",
+              "reads": "bullish",
+              "plain": "Recent news about MSFT has been mostly positive (a score of +0.38 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.38"
+            },
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.833,
+              "display": "ROE 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "MSFT ranks in the top 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "83rd pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "analyst_upgrades",
+              "label": "analyst upgrades",
+              "value": 3.0,
+              "display": "analyst upgrades 3",
+              "reads": "bullish",
+              "plain": "3 professional analysts raised their rating on MSFT this month.",
+              "table_label": "analyst upgrades",
+              "value_text": "3"
+            }
+          ],
           "outcome": {
             "real_return": -0.07461,
             "vs_average": -0.022991,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Buy about 1% more of the portfolio"
           }
         },
         "META": {
@@ -521,21 +805,52 @@
           "debate_leaned": null,
           "label": "Buy more",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Buy more. 3-month return vs benchmark +7.9%.",
-            "standard": "Quant and Fundamental said Buy more; Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Buy more. Quant: 3-month return vs benchmark +7.9%."
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Buy more.",
+            "standard": "Quant and Fundamental said Buy more; Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Buy more."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": 0.078567,
-            "display": "3-month return vs benchmark +7.9%",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.078567,
+              "display": "3-month return vs benchmark +7.9%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, META did 7.9% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+7.9%"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.833,
+              "display": "EPS growth 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "META ranks in the top 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "83rd pctl"
+            },
+            {
+              "agent": "quant",
+              "name": "alpha_annualized",
+              "label": "annual alpha (factor model)",
+              "value": 0.006858,
+              "display": "annual alpha (factor model) +0.7%",
+              "reads": "bullish",
+              "plain": "Even after allowing for how the whole market moved, META has done about 0.7% a year better than expected.",
+              "table_label": "annual alpha (factor model)",
+              "value_text": "+0.7%"
+            }
+          ],
           "outcome": {
             "real_return": -0.114111,
             "vs_average": -0.062492,
             "result": "wrong"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Buy about 0.5% more of the portfolio"
           }
         },
         "V": {
@@ -550,21 +865,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "2 of 4 analysts say Trim. No debate needed. ROE 33rd percentile in sector.",
-            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 33rd percentile in sector."
+            "owner": "2 of 4 analysts say Trim. No debate needed.",
+            "standard": "Quant and Fundamental say Trim; Economist and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 0.333,
-            "display": "ROE 33rd percentile in sector",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.333,
+              "display": "ROE 33rd percentile in sector",
+              "reads": "bearish",
+              "plain": "V ranks in the bottom 33% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "33rd pctl"
+            },
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.031891,
+              "display": "3-month return vs benchmark −3.2%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, V did 3.2% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−3.2%"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.167,
+              "display": "EPS growth 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "V ranks in the bottom 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "17th pctl"
+            }
+          ],
           "outcome": {
             "real_return": -0.037516,
             "vs_average": 0.014103,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Trim by about 1% of the portfolio"
           }
         },
         "UNH": {
@@ -579,21 +925,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "3 of 4 analysts say Buy more. No debate needed. 3-month return vs benchmark +15.6%.",
-            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark +15.6%."
+            "owner": "3 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": 0.155788,
-            "display": "3-month return vs benchmark +15.6%",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.155788,
+              "display": "3-month return vs benchmark +15.6%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, UNH did 15.6% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+15.6%"
+            },
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.346,
+              "display": "news sentiment (−1 to +1) +0.35",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.35 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.35"
+            }
+          ],
           "outcome": {
             "real_return": -0.022236,
             "vs_average": 0.029383,
             "result": "right"
+          },
+          "size": {
+            "points": 3.0,
+            "text": "Buy about 3% more of the portfolio"
           }
         },
         "CVX": {
@@ -612,21 +989,52 @@
           "debate_leaned": null,
           "label": "Buy more",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more. 3-month return vs benchmark +15.3%.",
-            "standard": "Quant and Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more. Quant: 3-month return vs benchmark +15.3%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Buy more.",
+            "standard": "Quant and Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Buy more."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": 0.153415,
-            "display": "3-month return vs benchmark +15.3%",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.153415,
+              "display": "3-month return vs benchmark +15.3%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, CVX did 15.3% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+15.3%"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.065,
+              "display": "news sentiment (−1 to +1) +0.07",
+              "reads": "bullish",
+              "plain": "Recent news about CVX has been slightly positive (a score of +0.07 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.07"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": 0.2853,
+              "display": "12-month return +28.5%",
+              "reads": "bullish",
+              "plain": "Over the past year, CVX's share price rose 28.5%.",
+              "table_label": "12-month return",
+              "value_text": "+28.5%"
+            }
+          ],
           "outcome": {
             "real_return": 0.022378,
             "vs_average": 0.073997,
             "result": "right"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Buy about 1% more of the portfolio"
           }
         },
         "CAT": {
@@ -645,21 +1053,41 @@
           "debate_leaned": "long",
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −16.7%.",
-            "standard": "Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −16.7%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim.",
+            "standard": "Sentiment said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.1666,
-            "display": "3-month return vs benchmark −16.7%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.1666,
+              "display": "3-month return vs benchmark −16.7%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, CAT did 16.7% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−16.7%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": -0.123579,
+              "display": "net style-factor support −12.4%",
+              "reads": "bearish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working against CAT.",
+              "table_label": "net style-factor support",
+              "value_text": "−12.4%"
+            }
+          ],
           "outcome": {
             "real_return": -0.083619,
             "vs_average": -0.032,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         }
       }
@@ -697,21 +1125,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "1 of 4 analysts says Buy more. No debate needed. 3-month return vs benchmark +12.9%.",
-            "standard": "Quant says Buy more; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark +12.9%."
+            "owner": "1 of 4 analysts says Buy more. No debate needed.",
+            "standard": "Quant says Buy more; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": 0.129301,
-            "display": "3-month return vs benchmark +12.9%",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.129301,
+              "display": "3-month return vs benchmark +12.9%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, MSFT did 12.9% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+12.9%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": 0.390838,
+              "display": "12-month return +39.1%",
+              "reads": "bullish",
+              "plain": "Over the past year, MSFT's share price rose 39.1%.",
+              "table_label": "12-month return",
+              "value_text": "+39.1%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": 0.000967,
+              "display": "net style-factor support +0.1%",
+              "reads": "bullish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working in MSFT's favour.",
+              "table_label": "net style-factor support",
+              "value_text": "+0.1%"
+            }
+          ],
           "outcome": {
             "real_return": 0.068191,
             "vs_average": 0.031173,
             "result": "right"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Buy about 1% more of the portfolio"
           }
         },
         "META": {
@@ -730,21 +1189,52 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −8.0%.",
-            "standard": "Fundamental said Buy more; Quant and Sentiment said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −8.0%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim.",
+            "standard": "Fundamental said Buy more; Quant and Sentiment said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.079955,
-            "display": "3-month return vs benchmark −8.0%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.079955,
+              "display": "3-month return vs benchmark −8.0%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, META did 8.0% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−8.0%"
+            },
+            {
+              "agent": "sentiment",
+              "name": "analyst_downgrades",
+              "label": "analyst downgrades",
+              "value": 3.0,
+              "display": "analyst downgrades 3",
+              "reads": "bearish",
+              "plain": "3 professional analysts lowered their rating on META this month.",
+              "table_label": "analyst downgrades",
+              "value_text": "3"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.112097,
+              "display": "12-month return −11.2%",
+              "reads": "bearish",
+              "plain": "Over the past year, META's share price fell 11.2%.",
+              "table_label": "12-month return",
+              "value_text": "−11.2%"
+            }
+          ],
           "outcome": {
             "real_return": 0.085222,
             "vs_average": 0.048205,
             "result": "wrong"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "V": {
@@ -763,21 +1253,41 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. ROE 33rd percentile in sector.",
-            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Fundamental: ROE 33rd percentile in sector."
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim.",
+            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 0.333,
-            "display": "ROE 33rd percentile in sector",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.333,
+              "display": "ROE 33rd percentile in sector",
+              "reads": "bearish",
+              "plain": "V ranks in the bottom 33% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "33rd pctl"
+            },
+            {
+              "agent": "fundamental",
+              "name": "pe_ratio",
+              "label": "valuation (P/E, higher = cheaper)",
+              "value": 0.333,
+              "display": "valuation (P/E, higher = cheaper) 33rd percentile in sector",
+              "reads": "bearish",
+              "plain": "V ranks in the bottom 33% of similar companies for how cheap its shares are compared with its profits.",
+              "table_label": "valuation (P/E, higher = cheaper), sector rank",
+              "value_text": "33rd pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.01621,
             "vs_average": -0.020807,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "UNH": {
@@ -792,21 +1302,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "All 4 analysts say Buy more. No debate needed. News sentiment (−1 to +1) +0.30.",
-            "standard": "Economist, Quant, Fundamental and Sentiment say Buy more. No one argued the other way, so there was no debate. Sentiment: news sentiment (−1 to +1) +0.30."
+            "owner": "All 4 analysts say Buy more. No debate needed.",
+            "standard": "Economist, Quant, Fundamental and Sentiment say Buy more. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "sentiment",
-            "name": "relevance_weighted_sentiment",
-            "label": "news sentiment (−1 to +1)",
-            "value": 0.305,
-            "display": "news sentiment (−1 to +1) +0.30",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.305,
+              "display": "news sentiment (−1 to +1) +0.30",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.30 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.30"
+            },
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.1023,
+              "display": "3-month return vs benchmark +10.2%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, UNH did 10.2% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+10.2%"
+            }
+          ],
           "outcome": {
             "real_return": 0.024126,
             "vs_average": -0.012891,
             "result": "wrong"
+          },
+          "size": {
+            "points": 3.0,
+            "text": "Buy about 3% more of the portfolio"
           }
         },
         "CVX": {
@@ -825,21 +1366,41 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. EPS growth 17th percentile in sector.",
-            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Fundamental: EPS growth 17th percentile in sector."
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim.",
+            "standard": "Quant said Buy more; Economist and Fundamental said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "eps_growth_ttm",
-            "label": "EPS growth",
-            "value": 0.167,
-            "display": "EPS growth 17th percentile in sector",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.167,
+              "display": "EPS growth 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "CVX ranks in the bottom 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "fundamental",
+              "name": "pe_ratio",
+              "label": "valuation (P/E, higher = cheaper)",
+              "value": 0.167,
+              "display": "valuation (P/E, higher = cheaper) 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "CVX ranks in the bottom 17% of similar companies for how cheap its shares are compared with its profits.",
+              "table_label": "valuation (P/E, higher = cheaper), sector rank",
+              "value_text": "17th pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.016549,
             "vs_average": -0.020468,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "CAT": {
@@ -861,12 +1422,13 @@
             "owner": "Analysts disagreed; after 3 rounds of debate, 3 of 4 agreed on Hold.",
             "standard": "Fundamental and Sentiment said Buy more; Economist and Quant said Trim. After 3 rounds of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": 0.011806,
             "vs_average": -0.025211,
             "result": null
-          }
+          },
+          "size": null
         }
       }
     },
@@ -903,21 +1465,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. ROE 17th percentile in sector.",
-            "standard": "Fundamental says Trim; Economist, Quant and Sentiment say Hold. No one argued the other way, so there was no debate. Fundamental: ROE 17th percentile in sector."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Fundamental says Trim; Economist, Quant and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 0.167,
-            "display": "ROE 17th percentile in sector",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.167,
+              "display": "ROE 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "MSFT ranks in the bottom 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.167,
+              "display": "EPS growth 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "MSFT ranks in the bottom 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "fundamental",
+              "name": "pe_ratio",
+              "label": "valuation (P/E, higher = cheaper)",
+              "value": 0.25,
+              "display": "valuation (P/E, higher = cheaper) 25th percentile in sector",
+              "reads": "bearish",
+              "plain": "MSFT ranks in the bottom 25% of similar companies for how cheap its shares are compared with its profits.",
+              "table_label": "valuation (P/E, higher = cheaper), sector rank",
+              "value_text": "25th pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.076651,
             "vs_average": 0.059765,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Trim by about 1% of the portfolio"
           }
         },
         "META": {
@@ -936,21 +1529,52 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −12.8%.",
-            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −12.8%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim.",
+            "standard": "Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.128332,
-            "display": "3-month return vs benchmark −12.8%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.128332,
+              "display": "3-month return vs benchmark −12.8%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, META did 12.8% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−12.8%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.231824,
+              "display": "12-month return −23.2%",
+              "reads": "bearish",
+              "plain": "Over the past year, META's share price fell 23.2%.",
+              "table_label": "12-month return",
+              "value_text": "−23.2%"
+            },
+            {
+              "agent": "quant",
+              "name": "alpha_annualized",
+              "label": "annual alpha (factor model)",
+              "value": -0.026845,
+              "display": "annual alpha (factor model) −2.7%",
+              "reads": "bearish",
+              "plain": "Even after allowing for how the whole market moved, META has done about 2.7% a year worse than expected.",
+              "table_label": "annual alpha (factor model)",
+              "value_text": "−2.7%"
+            }
+          ],
           "outcome": {
             "real_return": 0.081166,
             "vs_average": 0.06428,
             "result": "wrong"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "V": {
@@ -965,21 +1589,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −6.3%.",
-            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −6.3%."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.0631,
-            "display": "3-month return vs benchmark −6.3%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.0631,
+              "display": "3-month return vs benchmark −6.3%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, V did 6.3% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−6.3%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.062807,
+              "display": "12-month return −6.3%",
+              "reads": "bearish",
+              "plain": "Over the past year, V's share price fell 6.3%.",
+              "table_label": "12-month return",
+              "value_text": "−6.3%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": -0.050162,
+              "display": "net style-factor support −5.0%",
+              "reads": "bearish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working against V.",
+              "table_label": "net style-factor support",
+              "value_text": "−5.0%"
+            }
+          ],
           "outcome": {
             "real_return": -0.036666,
             "vs_average": -0.053551,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "UNH": {
@@ -994,21 +1649,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "3 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
-            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+            "owner": "3 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 1.0,
-            "display": "ROE 100th percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.082616,
+              "display": "3-month return vs benchmark +8.3%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, UNH did 8.3% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+8.3%"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.247,
+              "display": "news sentiment (−1 to +1) +0.25",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.25 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.25"
+            }
+          ],
           "outcome": {
             "real_return": 0.032401,
             "vs_average": 0.015516,
             "result": "right"
+          },
+          "size": {
+            "points": 2.0,
+            "text": "Buy about 2% more of the portfolio"
           }
         },
         "CVX": {
@@ -1030,12 +1716,13 @@
             "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
             "standard": "Sentiment said Buy more; Fundamental said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": -0.036229,
             "vs_average": -0.053114,
             "result": null
-          }
+          },
+          "size": null
         },
         "CAT": {
           "direction": "long",
@@ -1050,21 +1737,52 @@
           "debate_leaned": null,
           "label": "Buy more",
           "why": {
-            "owner": "Analysts disagreed for 3 rounds; the moderator kept Buy more. ROE 83rd percentile in sector.",
-            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. No vote passed in 3 rounds, but by the end the agents no longer split between Buy more and Trim, so the moderator kept Buy more. Fundamental: ROE 83rd percentile in sector."
+            "owner": "Analysts disagreed for 3 rounds; the moderator kept Buy more.",
+            "standard": "Fundamental and Sentiment said Buy more; Quant said Trim. No vote passed in 3 rounds, but by the end the agents no longer split between Buy more and Trim, so the moderator kept Buy more."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 0.833,
-            "display": "ROE 83rd percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.833,
+              "display": "ROE 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "CAT ranks in the top 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "83rd pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.267,
+              "display": "news sentiment (−1 to +1) +0.27",
+              "reads": "bullish",
+              "plain": "Recent news about CAT has been mostly positive (a score of +0.27 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.27"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.833,
+              "display": "EPS growth 83rd percentile in sector",
+              "reads": "bullish",
+              "plain": "CAT ranks in the top 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "83rd pctl"
+            }
+          ],
           "outcome": {
             "real_return": -0.016011,
             "vs_average": -0.032896,
             "result": "wrong"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Buy about 1% more of the portfolio"
           }
         }
       }
@@ -1102,21 +1820,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "3 of 4 analysts say Trim. No debate needed. 3-month return vs benchmark −15.9%.",
-            "standard": "Quant, Fundamental and Sentiment say Trim; Economist says Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −15.9%."
+            "owner": "3 of 4 analysts say Trim. No debate needed.",
+            "standard": "Quant, Fundamental and Sentiment say Trim; Economist says Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.159198,
-            "display": "3-month return vs benchmark −15.9%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.159198,
+              "display": "3-month return vs benchmark −15.9%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, MSFT did 15.9% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−15.9%"
+            },
+            {
+              "agent": "fundamental",
+              "name": "eps_growth_ttm",
+              "label": "EPS growth",
+              "value": 0.167,
+              "display": "EPS growth 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "MSFT ranks in the bottom 17% of similar companies for how fast its profits are growing.",
+              "table_label": "EPS growth, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": -0.208,
+              "display": "news sentiment (−1 to +1) −0.21",
+              "reads": "bearish",
+              "plain": "Recent news about MSFT has been mostly negative (a score of −0.21 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "−0.21"
+            }
+          ],
           "outcome": {
             "real_return": -0.063989,
             "vs_average": -0.079112,
             "result": "right"
+          },
+          "size": {
+            "points": 2.0,
+            "text": "Trim by about 2% of the portfolio"
           }
         },
         "META": {
@@ -1131,21 +1880,52 @@
           "final_votes": null,
           "label": "Trim",
           "why": {
-            "owner": "1 of 4 analysts says Trim. No debate needed. 3-month return vs benchmark −18.2%.",
-            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate. Quant: 3-month return vs benchmark −18.2%."
+            "owner": "1 of 4 analysts says Trim. No debate needed.",
+            "standard": "Quant says Trim; Economist, Fundamental and Sentiment say Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.182055,
-            "display": "3-month return vs benchmark −18.2%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.182055,
+              "display": "3-month return vs benchmark −18.2%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, META did 18.2% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−18.2%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.270442,
+              "display": "12-month return −27.0%",
+              "reads": "bearish",
+              "plain": "Over the past year, META's share price fell 27.0%.",
+              "table_label": "12-month return",
+              "value_text": "−27.0%"
+            },
+            {
+              "agent": "quant",
+              "name": "alpha_annualized",
+              "label": "annual alpha (factor model)",
+              "value": -0.040829,
+              "display": "annual alpha (factor model) −4.1%",
+              "reads": "bearish",
+              "plain": "Even after allowing for how the whole market moved, META has done about 4.1% a year worse than expected.",
+              "table_label": "annual alpha (factor model)",
+              "value_text": "−4.1%"
+            }
+          ],
           "outcome": {
             "real_return": -0.058288,
             "vs_average": -0.073411,
             "result": "right"
+          },
+          "size": {
+            "points": 1.0,
+            "text": "Trim by about 1% of the portfolio"
           }
         },
         "V": {
@@ -1164,21 +1944,52 @@
           "debate_leaned": "long",
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim. 3-month return vs benchmark −23.6%.",
-            "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim. Quant: 3-month return vs benchmark −23.6%."
+            "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Trim.",
+            "standard": "Economist said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "quant",
-            "name": "excess_ret_3m_vs_benchmark",
-            "label": "3-month return vs benchmark",
-            "value": -0.235836,
-            "display": "3-month return vs benchmark −23.6%",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": -0.235836,
+              "display": "3-month return vs benchmark −23.6%",
+              "reads": "bearish",
+              "plain": "Over the last 3 months, V did 23.6% worse than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "−23.6%"
+            },
+            {
+              "agent": "quant",
+              "name": "ret_12m",
+              "label": "12-month return",
+              "value": -0.150209,
+              "display": "12-month return −15.0%",
+              "reads": "bearish",
+              "plain": "Over the past year, V's share price fell 15.0%.",
+              "table_label": "12-month return",
+              "value_text": "−15.0%"
+            },
+            {
+              "agent": "quant",
+              "name": "net_style_factor_support",
+              "label": "net style-factor support",
+              "value": -0.051931,
+              "display": "net style-factor support −5.2%",
+              "reads": "bearish",
+              "plain": "Current market trends (such as whether investors prefer cheaper or faster-growing companies) are working against V.",
+              "table_label": "net style-factor support",
+              "value_text": "−5.2%"
+            }
+          ],
           "outcome": {
             "real_return": 0.012192,
             "vs_average": -0.00293,
             "result": "right"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "UNH": {
@@ -1193,21 +2004,52 @@
           "final_votes": null,
           "label": "Buy more",
           "why": {
-            "owner": "3 of 4 analysts say Buy more. No debate needed. ROE 100th percentile in sector.",
-            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate. Fundamental: ROE 100th percentile in sector."
+            "owner": "3 of 4 analysts say Buy more. No debate needed.",
+            "standard": "Quant, Fundamental and Sentiment say Buy more; Economist says Hold. No one argued the other way, so there was no debate."
           },
-          "key_fact": {
-            "agent": "fundamental",
-            "name": "roe",
-            "label": "ROE",
-            "value": 1.0,
-            "display": "ROE 100th percentile in sector",
-            "reads": "bullish"
-          },
+          "key_facts": [
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 1.0,
+              "display": "ROE 100th percentile in sector",
+              "reads": "bullish",
+              "plain": "UNH is the best of the similar companies we compared it with for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "100th pctl"
+            },
+            {
+              "agent": "sentiment",
+              "name": "relevance_weighted_sentiment",
+              "label": "news sentiment (−1 to +1)",
+              "value": 0.237,
+              "display": "news sentiment (−1 to +1) +0.24",
+              "reads": "bullish",
+              "plain": "Recent news about UNH has been mostly positive (a score of +0.24 on a scale from −1 to +1).",
+              "table_label": "news sentiment (−1 to +1)",
+              "value_text": "+0.24"
+            },
+            {
+              "agent": "quant",
+              "name": "excess_ret_3m_vs_benchmark",
+              "label": "3-month return vs benchmark",
+              "value": 0.051034,
+              "display": "3-month return vs benchmark +5.1%",
+              "reads": "bullish",
+              "plain": "Over the last 3 months, UNH did 5.1% better than the stock market as a whole.",
+              "table_label": "3-month return vs benchmark",
+              "value_text": "+5.1%"
+            }
+          ],
           "outcome": {
             "real_return": 0.131367,
             "vs_average": 0.116245,
             "result": "right"
+          },
+          "size": {
+            "points": 2.5,
+            "text": "Buy about 2.5% more of the portfolio"
           }
         },
         "CVX": {
@@ -1226,21 +2068,52 @@
           "debate_leaned": null,
           "label": "Trim",
           "why": {
-            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim. Analyst downgrades 3.",
-            "standard": "Economist said Buy more; Fundamental and Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim. Sentiment: analyst downgrades 3."
+            "owner": "Analysts disagreed; after 1 round of debate, 4 of 4 agreed on Trim.",
+            "standard": "Economist said Buy more; Fundamental and Sentiment said Trim. After 1 round of debate, 4 of 4 agents agreed on Trim."
           },
-          "key_fact": {
-            "agent": "sentiment",
-            "name": "analyst_downgrades",
-            "label": "analyst downgrades",
-            "value": 3.0,
-            "display": "analyst downgrades 3",
-            "reads": "bearish"
-          },
+          "key_facts": [
+            {
+              "agent": "sentiment",
+              "name": "analyst_downgrades",
+              "label": "analyst downgrades",
+              "value": 3.0,
+              "display": "analyst downgrades 3",
+              "reads": "bearish",
+              "plain": "3 professional analysts lowered their rating on CVX this month.",
+              "table_label": "analyst downgrades",
+              "value_text": "3"
+            },
+            {
+              "agent": "fundamental",
+              "name": "roe",
+              "label": "ROE",
+              "value": 0.167,
+              "display": "ROE 17th percentile in sector",
+              "reads": "bearish",
+              "plain": "CVX ranks in the bottom 17% of similar companies for turning its money into profit.",
+              "table_label": "ROE, sector rank",
+              "value_text": "17th pctl"
+            },
+            {
+              "agent": "fundamental",
+              "name": "pe_ratio",
+              "label": "valuation (P/E, higher = cheaper)",
+              "value": 0.333,
+              "display": "valuation (P/E, higher = cheaper) 33rd percentile in sector",
+              "reads": "bearish",
+              "plain": "CVX ranks in the bottom 33% of similar companies for how cheap its shares are compared with its profits.",
+              "table_label": "valuation (P/E, higher = cheaper), sector rank",
+              "value_text": "33rd pctl"
+            }
+          ],
           "outcome": {
             "real_return": 0.025892,
             "vs_average": 0.01077,
             "result": "wrong"
+          },
+          "size": {
+            "points": 0.5,
+            "text": "Trim by about 0.5% of the portfolio"
           }
         },
         "CAT": {
@@ -1262,12 +2135,13 @@
             "owner": "Analysts disagreed; after 1 round of debate, 3 of 4 agreed on Hold.",
             "standard": "Economist and Fundamental said Buy more; Quant said Trim. After 1 round of debate, 3 of 4 agents agreed on Hold."
           },
-          "key_fact": null,
+          "key_facts": [],
           "outcome": {
             "real_return": 0.04356,
             "vs_average": 0.028438,
             "result": null
-          }
+          },
+          "size": null
         }
       }
     }

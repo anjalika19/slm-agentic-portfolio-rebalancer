@@ -39,6 +39,12 @@ export interface CitedValue {
   value: number;
   display: string; // ready to show, e.g. "3-month return vs benchmark −23.6%"
   reads: 'bullish' | 'bearish' | 'neutral';
+  /** Plain English for owners, e.g. "Over the last 3 months, V did 23.6% worse than…". */
+  plain: string | null;
+  /** PM evidence table: left column, e.g. "ROE, sector rank". */
+  table_label: string;
+  /** PM evidence table: right column, e.g. "50th pctl" or "−23.6%". */
+  value_text: string;
 }
 
 /** The key number shown under a stock: a cited value plus who cited it. */
@@ -77,7 +83,10 @@ export interface StockSummary {
   final_votes: { accepts: number; eligible: number; threshold: number } | null;
   label: Label;
   why: { owner: string; standard: string };
-  key_fact: KeyFact | null;
+  /** 0-3 numbers that support the call (none for Hold); owners see their `plain` text. */
+  key_facts: KeyFact[];
+  /** PM only (D20): illustrative position size from the debate's strength; null for Hold. */
+  size: { points: number; text: string } | null;
   outcome?: Outcome; // missing if the data was built with --skip-prices
 }
 
@@ -109,6 +118,8 @@ export interface IndexFile {
   agent_names: { standard: ByAgent<string>; owner: ByAgent<string> };
   round_titles: Record<string, string>; // JSON object keys are always strings: "1", "2", "3"
   labels: Record<Direction, Label>;
+  /** How `size` is computed, shown to PMs (it's a rule, not the optimizer). */
+  size_rule: string;
   latest: ISODate;
   prices: PriceSourceInfo | null;
   scorecard_overall: { n_scored: number; n_right: number; hit_rate: number | null } | null;
@@ -204,8 +215,16 @@ export interface Evidence {
   economist: { sector: string; sector_stance: string | null; regime: Regime };
 }
 
+/** One plain sentence per agent for owners' "Show the evidence". */
+export interface PlainReason {
+  direction: Direction;
+  label: Label;
+  text: string | null;
+}
+
 export interface StockDetail {
   phase1: ByAgent<Phase1View>;
+  plain_reasons: ByAgent<PlainReason>;
   debate: Debate | null; // null = agents agreed, no debate
   evidence: Evidence;
 }

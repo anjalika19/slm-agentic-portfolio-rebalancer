@@ -37,12 +37,28 @@ describe('index.json', () => {
     }
   });
 
-  it('only shows a key number that supports the call, and none for Hold', () => {
+  it('gives owners 0-3 supporting numbers in plain English, and none for Hold', () => {
     for (const month of index.months) {
       for (const stock of Object.values(month.stocks)) {
-        if (stock.direction === 'neutral') expect(stock.key_fact).toBeNull();
-        if (stock.key_fact) {
-          expect(stock.key_fact.reads).toBe(stock.direction === 'long' ? 'bullish' : 'bearish');
+        expect(stock.key_facts.length).toBeLessThanOrEqual(3);
+        if (stock.direction === 'neutral') expect(stock.key_facts).toHaveLength(0);
+        for (const fact of stock.key_facts) {
+          expect(fact.reads).toBe(stock.direction === 'long' ? 'bullish' : 'bearish');
+          expect(fact.plain).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('gives every Buy more / Trim a position size in its direction, and Hold none (D20)', () => {
+    for (const month of index.months) {
+      for (const stock of Object.values(month.stocks)) {
+        if (stock.direction === 'neutral') {
+          expect(stock.size).toBeNull();
+        } else {
+          expect(stock.size!.points).toBeGreaterThanOrEqual(0.5);
+          expect(stock.size!.points).toBeLessThanOrEqual(3);
+          expect(stock.size!.text.startsWith(stock.direction === 'long' ? 'Buy' : 'Trim')).toBe(true);
         }
       }
     }
@@ -79,6 +95,8 @@ describe('month files', () => {
     for (const [ticker, s] of Object.entries(summary.stocks)) {
       const detail = month.stocks[ticker];
       expect(Object.keys(detail.phase1).sort()).toEqual([...index.agents].sort());
+      // Every agent gets a plain-English sentence for owners.
+      for (const agent of index.agents) expect(detail.plain_reasons[agent].text).toBeTruthy();
 
       // A debate thread exists exactly when the summary says the stock was debated.
       expect(detail.debate !== null).toBe(s.debated);
