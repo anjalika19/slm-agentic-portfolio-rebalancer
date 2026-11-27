@@ -18,6 +18,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { CloseButton } from '../components/ui';
 import { FeedbackProvider } from '../feedback/FeedbackContext';
 import { ProfileProvider, useProfile } from '../profile/ProfileContext';
 import { fonts, useTheme } from '../theme';
@@ -73,7 +74,17 @@ function RootNavigator() {
       <Stack screenOptions={{ headerTitleStyle, headerShadowVisible: false }}>
         <Stack.Protected guard={profile !== null}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="profile" options={{ presentation: 'modal', title: 'Profile' }} />
+          <Stack.Screen
+            name="profile"
+            options={{
+              presentation: 'modal',
+              title: 'Profile',
+              // An explicit ✕ to close, instead of relying on swipe-down or a back arrow.
+              headerRight: () => <CloseButton />,
+              headerLeft: () => null, // no back arrow as well: the ✕ is the one way out
+              headerBackVisible: false,
+            }}
+          />
           <Stack.Screen name="month/[asOf]/index" options={{ title: 'Rebalance' }} />
           <Stack.Screen name="month/[asOf]/[ticker]" options={{ title: '' }} />
           <Stack.Screen

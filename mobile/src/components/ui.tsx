@@ -1,4 +1,6 @@
 /** Small building blocks shared by several screens. */
+import { router } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { display, mono, radius, spacing, useTheme } from '../theme';
@@ -93,6 +95,30 @@ export function StepHeader({ step, total }: { step: number; total: number }) {
   );
 }
 
+/**
+ * An ✕ in the header that closes a modal (e.g. Profile). Goes back if there is
+ * somewhere to go back to; otherwise (opened directly by URL) goes home.
+ */
+export function CloseButton() {
+  const theme = useTheme();
+  return (
+    <Pressable
+      onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+      accessibilityRole="button"
+      accessibilityLabel="Close"
+      hitSlop={12}
+      style={({ pressed }) => [styles.close, { borderColor: theme.outline, opacity: pressed ? 0.6 : 1 }]}>
+      <SymbolView
+        name="xmark"
+        size={14}
+        weight="bold"
+        tintColor={theme.text}
+        fallback={<Text style={[styles.closeText, { color: theme.text }]}>✕</Text>}
+      />
+    </Pressable>
+  );
+}
+
 /** Small uppercase section heading, e.g. "6 STOCKS · 3 DEBATED". */
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
@@ -127,4 +153,13 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6 },
   dot: { flex: 1, height: 5, borderRadius: 3 },
   section: { marginTop: spacing.sm },
+  close: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  closeText: { fontSize: 15, fontWeight: '700' },
 });
