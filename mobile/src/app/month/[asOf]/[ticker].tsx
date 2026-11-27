@@ -2,14 +2,15 @@
  * Stock detail (FR-8 to FR-12).
  *   Owner → label, plain-English why + facts, "The evidence".
  *   PM    → label, how much to move (D20), the full reasoning (why, how it was
- *           decided, where the debate leaned), "Key evidence", then "Your call".
- *           Arriving via "Review the evidence" (?review=1) opens the evidence.
- * The round-by-round debate replay comes next.
+ *           decided, where the debate leaned), "Key evidence", the round-by-round
+ *           debate (D22), then "Your call": read the evidence and the argument,
+ *           then decide. Arriving via "Review the evidence" (?review=1) opens the evidence.
  */
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { Suspense } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { DebateReplay } from '../../../components/DebateReplay';
 import { Evidence } from '../../../components/Evidence';
 import { LabelChip } from '../../../components/LabelChip';
 import { Loading } from '../../../components/Loading';
@@ -84,15 +85,10 @@ function StockDetail({ asOf, ticker, review }: { asOf: string; ticker: string; r
           committed={stock.direction}
           initiallyOpen={pm && review}
         />
+        {pm && <DebateReplay asOf={asOf} ticker={ticker} />}
       </Suspense>
 
       {pm && <YourCall asOf={asOf} ticker={ticker} direction={stock.direction} label={stock.label} />}
-
-      <Text style={[styles.next, { color: theme.muted }]}>
-        {stock.debated
-          ? 'The round-by-round debate replay is coming next.'
-          : 'The agents agreed on this stock, so there was no debate.'}
-      </Text>
     </ScrollView>
   );
 }
@@ -108,5 +104,4 @@ const styles = StyleSheet.create({
   bullet: { fontSize: 9, lineHeight: 21 },
   factText: { flex: 1, fontSize: 15, lineHeight: 21 },
   spinner: { marginVertical: spacing.lg },
-  next: { fontSize: 14, textAlign: 'center' },
 });
