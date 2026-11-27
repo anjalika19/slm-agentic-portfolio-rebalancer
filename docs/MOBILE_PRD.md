@@ -1,10 +1,10 @@
 # PRD: Agentic Rebalancer, Mobile (Expo / React Native)
 
-**Status:** Approved v1.1 (O1–O9 approved 2026-11-26; redesign D14–D20 approved 2026-11-26)
+**Status:** Approved v1.1 (O1–O9 approved 2026-11-26; redesign D14–D21 approved 2026-11-26)
 **Date:** 2026-11-26
 **Owner:** Vani Gupta
 
-> **How to read this.** D1–D13 were chosen during scoping; D14–D20 came from the redesign after the first screens were built. Items tagged **[O1]**–**[O9]** were proposals and were all approved as proposed. They're listed in [Approved decisions](#approved-decisions-o1o9) at the end.
+> **How to read this.** D1–D13 were chosen during scoping; D14–D21 came from the redesign and later screens. Items tagged **[O1]**–**[O9]** were proposals and were all approved as proposed. They're listed in [Approved decisions](#approved-decisions-o1o9) at the end.
 
 ---
 
@@ -32,6 +32,7 @@
 | D18 | Index size | **`index.json` target raised to < 80 KB** (66 KB measured), kept readable. The plain sentences are what owners see first, so they belong in the startup file. |
 | D19 | Visual design | **"Bold but professional"**, inspired in spirit by neo-brutalist UIs like Lookout, with our own palette, fonts and components (nothing copied). Cream page `#FBF6EC`, white cards with a **1.5px ink outline** (`#1B2238`) and a **2px hard shadow** (no blur), and **borderless tinted label chips** (mint / lavender / blush). **Marigold `#F4B740` only on the main button.** Space Grotesk for headings, DM Mono for numbers and small labels. A matching **dark version**: navy `#141A28` with cream outlines. Arrived at in three rounds: an initial bright direction was "too loud", and a calmer second round was approved. This Month gained a hero header and Buy more / Hold / Trim count tiles. Cards and the main button "press in" to their shadow. |
 | D20 | PM view | **The PM's This Month card shows only the recommendation and how much to move**, e.g. "Trim by about 2% of the portfolio". Below it is a **Review the evidence · do you agree?** button that opens the stock with Key evidence already expanded and Your call right below. Once the PM has answered, the button becomes their verdict. The reasoning (the why-line, how it was decided, where the debate leaned) moved to the stock screen. **Size rule:** an illustrative rule from the debate's committed strength (`|q|`). The strongest call in the data counts as 3 points of the portfolio, others scale linearly and round to the nearest 0.5 (0.5–3 points). Hold gets no size. Shown to PMs only, with the rule stated on screen. **The optimizer's weights were considered and rejected:** they move in the label's direction in only 15 of 31 calls (e.g. June "Trim V" while V's weight rose to 17.8%), and D1 excludes the optimizer. **Key evidence** became an aligned table (✓ · metric · value), checked to fit at 320 px. It opens with a highlighted **"Most important evidence for ▼ Trim"** box listing the 2–3 numbers that drove the call (the stock's key facts, with the agent who cited each), then **"Everything the agents cited"** with the ✓ legend stated above the table, not in a footnote. For a Hold, the box says no single number drove the call. **Role switch** moved to the top of Profile ("your name and feedback stay as they are"), and Reset moved to the bottom under "Start over". |
+| D21 | History | **Overall score at the top with the honest context next to it**: "18 of 31 calls right · 58%", "the agents saw a simulated market; these are real prices", and "with 31 calls, a coin flip gets 18 or more about 1 time in 4". The odds are computed (binomial), not typed in. Below that sit the price source and the scoring rule (FR-16). **Every rebalance, newest first**, as a card with the month, a "n / m RIGHT" badge and **six ticker chips** marked ✓ right, ✗ wrong or – Hold (not scored). **Opening a month from History shows each card's result**: owners read "Right: it beat the average of the 6 stocks", while PMs read "Real return +13.1% · vs avg +11.6% · Right". The month hero gets "n of m calls right against real prices". This Month (the tab) shows no results. |
 
 ---
 

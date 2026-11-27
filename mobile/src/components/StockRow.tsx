@@ -10,6 +10,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { ISODate } from '../data/types';
+import type { OutcomeLine } from '../history/score';
 import type { StockRowModel } from '../month/rows';
 import { cardStyle, display, mono, radius, spacing, useTheme } from '../theme';
 import { LabelChip } from './LabelChip';
@@ -18,11 +19,14 @@ export function StockRow({
   row,
   asOf,
   pm,
+  outcome = null,
   yourCall = null,
 }: {
   row: StockRowModel;
   asOf: ISODate;
   pm: boolean;
+  /** Past months only: this call's result against real prices. */
+  outcome?: OutcomeLine | null;
   /** PM only: their saved verdict on this stock, e.g. "✓ You agreed with Trim". */
   yourCall?: string | null;
 }) {
@@ -33,6 +37,25 @@ export function StockRow({
       // review=1 tells the stock screen to open with the evidence expanded.
       params: review ? { asOf, ticker: row.ticker, review: '1' } : { asOf, ticker: row.ticker },
     });
+
+  const outcomeStrip = outcome && (
+    <View
+      style={[
+        styles.outcome,
+        {
+          backgroundColor:
+            outcome.tone === 'right' ? theme.tint.long : outcome.tone === 'wrong' ? theme.tint.short : theme.tint.neutral,
+        },
+      ]}>
+      <Text
+        style={[
+          styles.outcomeText,
+          { color: outcome.tone === 'right' ? theme.long : outcome.tone === 'wrong' ? theme.short : theme.neutral },
+        ]}>
+        {outcome.mark} {outcome.text}
+      </Text>
+    </View>
+  );
 
   const header = (
     <View style={styles.top}>
@@ -69,6 +92,7 @@ export function StockRow({
             <Text style={[styles.factText, { color: theme.text }]}>{fact}</Text>
           </View>
         ))}
+        {outcomeStrip}
       </Pressable>
     );
   }
@@ -86,6 +110,7 @@ export function StockRow({
         {/* The one number a PM needs at a glance: how much to move. */}
         <Text style={display(19, theme[row.direction])}>{row.size ?? 'No change: keep as it is'}</Text>
       </Pressable>
+      {outcomeStrip}
 
       {yourCall ? (
         <View style={[styles.tag, { backgroundColor: theme.noticeBackground }]}>
@@ -127,6 +152,8 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     marginTop: spacing.xs,
   },
+  outcome: { borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+  outcomeText: { fontSize: 13, fontWeight: '700' },
   tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: spacing.md, paddingVertical: 4 },
   tagText: { fontSize: 12, fontWeight: '700' },
 });

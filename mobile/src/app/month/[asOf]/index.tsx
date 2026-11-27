@@ -27,5 +27,6 @@ export default function MonthScreen() {
 
 function Month({ asOf }: { asOf: string }) {
   const index = useIndex();
-  return <MonthView asOf={asOf} isLatest={asOf === index.latest} />;
+  // Opened from History, so show each call's real-price result (FR-15).
+  return <MonthView asOf={asOf} isLatest={asOf === index.latest} showOutcomes />;
 }

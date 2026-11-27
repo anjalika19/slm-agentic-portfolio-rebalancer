@@ -12,6 +12,7 @@ import type { Direction, ISODate } from '../data/types';
 import { verdictLine } from '../feedback/feedback';
 import { useFeedback } from '../feedback/FeedbackContext';
 import { dayLabel, monthLabel, plural } from '../format';
+import { outcomeLine } from '../history/score';
 import { rowsForRole } from '../month/rows';
 import { portfolioId } from '../profile/profile';
 import { useSignedInProfile } from '../profile/ProfileContext';
@@ -22,7 +23,16 @@ import { RegimeBanner } from './RegimeBanner';
 import { StockRow } from './StockRow';
 import { SectionLabel } from './ui';
 
-export function MonthView({ asOf, isLatest }: { asOf: ISODate; isLatest: boolean }) {
+export function MonthView({
+  asOf,
+  isLatest,
+  showOutcomes = false,
+}: {
+  asOf: ISODate;
+  isLatest: boolean;
+  /** Opened from History: show each call's result against real prices (FR-15). */
+  showOutcomes?: boolean;
+}) {
   const theme = useTheme();
   const index = useIndex();
   const profile = useSignedInProfile();
@@ -51,6 +61,14 @@ export function MonthView({ asOf, isLatest }: { asOf: ISODate; isLatest: boolean
         <Text style={mono(11, theme.muted)} numberOfLines={1} ellipsizeMode="tail">
           PORTFOLIO {portfolioId(index.portfolio_initials, profile)}
         </Text>
+        {showOutcomes && month.scorecard && (
+          <View style={[styles.scoreLine, { backgroundColor: theme.noticeBackground }]}>
+            <Text style={[styles.scoreText, { color: theme.noticeText }]}>
+              {month.scorecard.n_right} of {month.scorecard.n_scored} calls right against real prices (agents saw a
+              simulated market)
+            </Text>
+          </View>
+        )}
       </View>
 
       {/* This month at a glance: how many stocks got each label. */}
@@ -82,6 +100,7 @@ export function MonthView({ asOf, isLatest }: { asOf: ISODate; isLatest: boolean
             row={row}
             asOf={month.as_of}
             pm={pm}
+            outcome={showOutcomes ? outcomeLine(month.stocks[row.ticker], profile.role) : null}
             yourCall={fb ? verdictLine(fb, index.labels, index.agent_names.standard) : null}
           />
         );
@@ -94,6 +113,8 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.xl * 2 },
   header: { gap: 2 },
   subtitle: { fontSize: 13, marginTop: 2 },
+  scoreLine: { borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, marginTop: spacing.sm },
+  scoreText: { fontSize: 13, fontWeight: '700', lineHeight: 18 },
   tiles: { flexDirection: 'row', gap: spacing.sm },
   tile: { flex: 1, borderRadius: radius.md, paddingVertical: spacing.md, alignItems: 'center', gap: 2 },
   tileLabel: { fontSize: 12, fontWeight: '700' },
